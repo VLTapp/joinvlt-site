@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self' mailto:; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" type="image/png" href="img/app-icon.png">
+<link rel="apple-touch-icon" href="img/app-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VLT | Own your day.</title>
+<meta name="description" content="VLT: five daily standards, screen time and your streak on your lock screen. Own your day. Less screen. More life. Coming soon to the App Store.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,300;0,400;0,500;1,300&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+:root{color-scheme:dark;--bg:#0a0a09;--bg2:#121210;--ink:#e8e3d6;--mute:#9a968c;--dim:#5e5b53;--olive:#3b3d2e;--ox:#a33a25;--line:rgba(232,227,214,.14)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background:url(img/grain.png);opacity:.35;transform:translateZ(0)}
+a{color:inherit}
+.cond{font-family:"Barlow Semi Condensed",Inter,sans-serif}
+.lab{font-family:"Barlow Semi Condensed",Inter,sans-serif;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,20px)}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:40;border-bottom:1px solid var(--line);background:rgba(10,10,9,.92);transform:translateZ(0)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{height:22px;width:auto;display:block;color:var(--ink)}
+.navr{display:flex;align-items:center;gap:18px}
+.cta-s{text-decoration:none;font-family:"Barlow Semi Condensed";font-style:italic;font-size:15px;letter-spacing:.14em;color:var(--ink);opacity:.85}
+.cta-s::before{content:"";display:inline-block;width:18px;height:1px;background:var(--ox);vertical-align:middle;margin-right:10px}
+.menu-b{font:500 13px "Barlow Semi Condensed";letter-spacing:.2em;text-transform:uppercase;color:var(--ink);background:none;border:1px solid var(--line);padding:0 16px;height:40px;cursor:pointer}
+.menu-b:focus-visible,.btn:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.overlay{position:fixed;inset:0;z-index:60;background:rgba(10,10,9,.97);display:none;flex-direction:column;justify-content:center;padding:0 max(8vw,24px)}
+.overlay.open{display:flex}
+.overlay a{display:flex;gap:22px;align-items:baseline;text-decoration:none;font:300 clamp(40px,7vw,76px)/1.15 "Barlow Semi Condensed"}
+.overlay a span{font-size:14px;color:var(--mute);letter-spacing:.2em}
+.overlay a:hover{color:#fff}
+.overlay .close{position:absolute;top:12px;right:max(5vw,20px)}
+.overlay .meta{margin-top:40px;display:flex;gap:28px;flex-wrap:wrap}
+
+.rail{position:fixed;left:18px;top:50%;transform:translateY(-50%);z-index:30;display:flex;flex-direction:column;gap:14px}
+.rail a{display:flex;align-items:center;gap:10px;text-decoration:none;font:500 11px "Barlow Semi Condensed";letter-spacing:.22em;text-transform:uppercase;color:transparent}
+.rail a::before{content:"";width:12px;height:1px;background:var(--dim);transition:width .3s}
+.rail a.on{color:var(--ink)}.rail a.on::before{width:28px;background:var(--ink)}
+@media(max-width:900px){.rail{display:none}}
+.chap{position:absolute;top:84px;left:max(5vw,20px)}
+section{position:relative}
+
+.hero{min-height:100svh;display:flex;align-items:flex-end;padding:120px 0 64px;overflow:hidden}
+.hero .bg{position:absolute;inset:0;background:url(img/hero-run.jpg) center 40%/cover}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,9,.92) 0%,rgba(10,10,9,.55) 45%,rgba(10,10,9,.2) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 40%)}
+.hero .wrap{position:relative;width:100%;display:grid;gap:36px}
+.hero h1{margin:0;font:300 clamp(56px,10vw,136px)/.92 "Barlow Semi Condensed";letter-spacing:-.01em;max-width:9ch}
+.hero h1 em{font-style:italic;color:var(--mute)}
+.hero p{margin:0;max-width:46ch;font-size:17px;color:#cfcabd}
+.hmeta{display:flex;flex-wrap:wrap;gap:12px 32px}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ox);margin-right:8px;vertical-align:middle;animation:pulse 2.4s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:52px;padding:0 26px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:500 15px "Barlow Semi Condensed";letter-spacing:.18em;text-transform:uppercase;text-decoration:none;cursor:pointer;width:max-content}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:14px}
+
+.band{padding:clamp(110px,12vw,170px) 0 clamp(70px,9vw,120px)}
+.origin{background:var(--bg)}
+.ogrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,72px);align-items:center}
+h2{margin:0 0 26px;font:300 clamp(38px,5.2vw,64px)/1.04 "Barlow Semi Condensed";text-wrap:balance}
+h2 .rot{font-style:italic;color:var(--mute);display:inline-block}
+.lede{max-width:56ch;color:#cfcabd;margin:0 0 18px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:40px;border-top:1px solid var(--line)}
+.stats div{padding:18px 16px 0 0;border-right:1px solid var(--line);margin-right:16px}
+.stats div:last-child{border:0}
+.stats b{display:block;font:300 italic 30px/1.1 "Barlow Semi Condensed"}
+.photo{position:relative;aspect-ratio:4/5;background:center/cover}
+.photo::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 120px rgba(0,0,0,.7)}
+.photo .cap{position:absolute;left:14px;bottom:12px;z-index:1}
+
+.app{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center;overflow-x:clip}
+.loading{font:300 italic clamp(48px,8vw,108px)/1 "Barlow Semi Condensed";margin:0}
+.loading i{font-style:normal;animation:blink 1.4s infinite}
+.loading i:nth-child(2){animation-delay:.2s}.loading i:nth-child(3){animation-delay:.4s}
+@keyframes blink{50%{opacity:.15}}
+.pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);margin-top:64px;text-align:left;border:1px solid var(--line)}
+.pillars div{background:var(--bg2);padding:26px 22px 30px}
+.pillars h3{margin:10px 0 8px;font:400 26px/1.1 "Barlow Semi Condensed";letter-spacing:.04em;text-transform:uppercase}
+.pillars p{margin:0;color:var(--mute);font-size:15px}
+
+.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.strip div{aspect-ratio:3/4;background:center/cover;position:relative;overflow:hidden}
+.strip div::after{content:"";position:absolute;inset:0;background:#000;opacity:.18;transition:opacity .5s}
+.strip div:hover::after{opacity:0}
+
+.rules{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.rules li{display:grid;grid-template-columns:90px minmax(0,1fr);gap:18px;padding:24px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.rules span{font:500 14px "Barlow Semi Condensed";letter-spacing:.15em;color:var(--mute)}
+.rules strong{font:300 clamp(26px,3.2vw,38px)/1.15 "Barlow Semi Condensed"}
+.rules em{display:block;font-style:normal;color:var(--mute);font-size:15px;margin-top:6px}
+.close-line{margin:36px 0 0;color:var(--mute);font-style:italic}
+.ticker{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;white-space:nowrap}
+.ticker div{display:inline-block;animation:tick 40s linear infinite;font:300 22px "Barlow Semi Condensed";letter-spacing:.3em;text-transform:uppercase;color:var(--dim)}
+.ticker b{color:var(--ink);font-weight:300}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+.join{background:linear-gradient(180deg,var(--bg) 0%,#16160f 100%)}
+.jgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,90px);align-items:start}
+form{display:grid;gap:16px}
+label{font:500 13px "Barlow Semi Condensed";letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+input{width:100%;height:54px;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:16px Inter;padding:0 2px}
+input::placeholder{color:var(--dim)}
+.msg{min-height:24px;font-size:15px;color:#cfcabd}
+.alt{color:var(--mute);font-size:14px;margin:0}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:end}
+.htext{display:grid;gap:26px}
+.phone img{display:block;width:100%;height:auto;border-radius:34px;box-shadow:0 40px 80px rgba(0,0,0,.6)}
+.hphone{max-width:360px;justify-self:end;width:100%}
+.btn.store svg{flex:none}
+.btn.appb{height:64px;padding:0 24px 0 10px;gap:14px;text-transform:none;letter-spacing:0}
+.appi{width:44px;height:44px;border-radius:11px;display:block;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.12),0 6px 14px rgba(0,0,0,.28)}
+.appt{display:flex;flex-direction:column;align-items:flex-start;line-height:1;text-align:left}
+.appt small{display:flex;align-items:center;gap:6px;font:500 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+.appt small svg{margin-top:-2px}
+.appt b{font:600 24px "Barlow Semi Condensed",Inter,sans-serif;letter-spacing:.02em;margin-top:4px}
+
+.std{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid var(--line)}
+.std li{display:flex;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.std i{flex:none;width:22px;height:22px;border:1px solid var(--dim);border-radius:4px;position:relative}
+.std li.ok i{background:#8a9a63;border-color:#8a9a63}
+.std li.ok i::after{content:"";position:absolute;left:7px;top:3px;width:6px;height:11px;border:solid var(--bg);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.std b{display:block;font:400 21px/1.2 "Barlow Semi Condensed"}
+.std span{font-size:14px;color:var(--mute)}
+h2.big{font-size:clamp(42px,6.4vw,84px);margin-bottom:20px}
+h2.big em{color:var(--mute)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,300px));justify-content:center;gap:clamp(18px,4vw,56px);margin-top:56px}
+.ogrid .phone{max-width:380px;justify-self:center;width:100%}
+@media(max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr)}.hphone{justify-self:start;max-width:300px}}
+@media(max-width:600px){.duo{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.phone img{border-radius:22px}}
+
+
+[data-z]{will-change:transform,opacity;transform-origin:50% 60%}
+.zwrap{perspective:1200px}
+.rv{opacity:0;transform:translateY(38px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.hero .bg{transform:scale(1.08);transition:transform 2.2s cubic-bezier(.2,.7,.2,1)}
+.hero.ready .bg{transform:scale(1)}
+.htext>*{opacity:0;transform:translateY(30px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.hero.ready .htext>*{opacity:1;transform:none}
+.htext>*:nth-child(2){transition-delay:.12s}.htext>*:nth-child(3){transition-delay:.24s}.htext>*:nth-child(4){transition-delay:.36s}.htext>*:nth-child(5){transition-delay:.48s}
+.hphone{transform:translate3d(0,var(--py,0px),0);will-change:transform}
+.hphone img{opacity:0;transform:translate3d(0,90px,0) scale(.9)}
+.hero.ready .hphone img{animation:rise 1.5s .25s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+
+.std li{padding:0;display:block}
+.std button{all:unset;box-sizing:border-box;display:flex;gap:16px;align-items:center;width:100%;padding:14px 4px;cursor:pointer;min-height:64px;transition:background .25s}
+.std button:hover{background:rgba(232,227,214,.04)}
+.std button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.std button i{flex:none;width:24px;height:24px;border:1px solid var(--dim);border-radius:5px;position:relative;transition:background .25s,border-color .25s,transform .25s}
+.std button[aria-checked=true] i{background:#8a9a63;border-color:#8a9a63}
+.std button[aria-checked=true] i::after{content:"";position:absolute;left:8px;top:3px;width:6px;height:12px;border:solid var(--bg);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.std button:active i{transform:scale(.88)}
+.std button[aria-checked=true] b{color:var(--ink)}
+.std button[aria-checked=false] b{color:#cfcabd}
+.src{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.src em{font-style:normal;font-size:12px;letter-spacing:.06em;padding:3px 9px;border:1px solid var(--line);border-radius:99px;color:var(--mute)}
+.score{position:relative;justify-self:center;width:min(100%,400px);padding:34px 30px 28px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(180deg,#15150f,#0e0e0c);text-align:center}
+.ring{width:min(100%,260px);display:block;margin:0 auto;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:12}
+.ring .trk{stroke:#23241b}
+.ring .bar{stroke:#a9b884;stroke-linecap:round;stroke-dasharray:540.4;stroke-dashoffset:216;transition:stroke-dashoffset .8s cubic-bezier(.2,.7,.2,1)}
+.ringwrap{position:relative;width:min(100%,260px);margin:0 auto}.ring{width:100%}.sc-mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.sc-mid b{font:300 64px/1 "Barlow Semi Condensed"}
+.sc-msg{margin:18px 0 18px;font:300 italic 22px "Barlow Semi Condensed";min-height:28px}
+.sc-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line);text-align:left}
+.sc-rows div{padding:14px 0 0}.sc-rows div+div{padding-left:16px;border-left:1px solid var(--line)}
+.sc-rows b{display:block;font:400 20px "Barlow Semi Condensed"}
+.score.done .ring .bar{stroke:#c9d6a0}
+
+.apphead{text-align:center}
+.scrolly{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,6vw,90px);margin-top:40px;text-align:left}
+.step{min-height:78vh;display:flex;flex-direction:column;justify-content:center;will-change:opacity}
+.step h3{margin:12px 0 12px;font:300 clamp(34px,4.4vw,56px)/1.05 "Barlow Semi Condensed"}
+.step p{margin:0;max-width:40ch;color:#cfcabd;font-size:17px}
+.stage{align-self:start;position:sticky;top:12vh;height:76vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+.shots{position:relative;height:100%;max-height:640px;aspect-ratio:470/1000}
+.shots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(.96) translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.shots img.on{opacity:1;transform:none}
+.dots{display:flex;gap:8px}.dots i{width:6px;height:6px;border-radius:50%;background:var(--dim);transition:background .3s,width .3s}.dots i.on{background:var(--ink);width:22px;border-radius:4px}
+.compat{margin-top:clamp(70px,9vw,120px);text-align:center}
+.marks{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:22px 0 18px}
+.marks span{font:400 19px "Barlow Semi Condensed";letter-spacing:.06em;padding:12px 22px;border:1px solid var(--line);border-radius:99px;color:#d7d2c5;transition:border-color .3s,color .3s}
+.marks span:hover{border-color:var(--ink);color:#fff}
+.mk{display:inline-flex;flex-direction:column;align-items:center;gap:8px}
+.mk img{height:34px;width:34px;object-fit:contain;border-radius:9px}
+@media(max-width:900px){.scrolly{grid-template-columns:minmax(0,1fr)}.stage{position:sticky;top:64px;height:auto;padding:14px 0;background:var(--bg2);z-index:2;order:-1}.shots{height:52vh;max-height:none}.step{min-height:60vh}}
+@media(prefers-reduced-motion:reduce){.rv,.htext>*,.hphone,.hphone img,[data-z]{opacity:1!important;transform:none!important}}
+
+
+.lock{background:var(--bg)}
+.lgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(32px,6vw,96px);align-items:center}
+.how{list-style:none;margin:30px 0 0;padding:0;border-top:1px solid var(--line)}
+.how li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}
+.how span{font:500 13px "Barlow Semi Condensed";letter-spacing:.18em;color:var(--mute);padding-top:5px}
+.how b{display:block;font:400 22px/1.2 "Barlow Semi Condensed"}
+.how em{font-style:normal;color:var(--mute);font-size:15px}
+.devwrap{justify-self:center;width:min(100%,330px)}
+.iphone{position:relative;aspect-ratio:71.5/149.6;border-radius:15.5% / 7.4%;padding:3.4%;background:linear-gradient(135deg,#5b5a55 0%,#2b2a27 18%,#1b1a18 50%,#2d2c29 82%,#55544f 100%);box-shadow:0 60px 100px rgba(0,0,0,.7),0 0 0 1px #0a0a09,inset 0 0 0 1.5px rgba(255,255,255,.12)}
+.iphone>i{position:absolute;width:3px;border-radius:2px;background:linear-gradient(90deg,#2a2926,#56554f)}
+.btn-a{left:-3px;top:17%;height:5%}.btn-b{left:-3px;top:25%;height:8.5%}.btn-c{left:-3px;top:35%;height:8.5%}.btn-d{right:-3px;top:28%;height:13%;background:linear-gradient(270deg,#2a2926,#56554f)!important}
+.glass{position:relative;height:100%;border-radius:13% / 6.2%;overflow:hidden;background:#000;box-shadow:inset 0 0 0 1px rgba(0,0,0,.9)}
+.island{position:absolute;top:1.9%;left:50%;width:33%;height:4.4%;transform:translateX(-50%);background:#000;border-radius:99px;z-index:6}
+.sbar{position:absolute;top:2.4%;left:9%;right:7.5%;display:flex;justify-content:space-between;align-items:center;z-index:5;color:#fff;font:600 14px -apple-system,Inter,sans-serif}
+.sb-r{display:flex;gap:4px;align-items:center;transform:scale(.88);transform-origin:right center}
+.homebar{position:absolute;bottom:1.3%;left:50%;width:36%;height:4px;border-radius:4px;background:rgba(255,255,255,.85);transform:translateX(-50%);z-index:6}
+.pages{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.pages::-webkit-scrollbar{display:none}
+.page{position:relative;flex:0 0 100%;min-width:0;scroll-snap-align:start;padding:19% 6.5% 6%;overflow:hidden}
+.wall{position:absolute;inset:0;background:url(img/hero-run.jpg) 58% 50%/cover;transform:scale(1.15)}
+.wall::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.15) 40%,rgba(0,0,0,.55))}
+.pw{position:relative;border-radius:22px;padding:12px 14px;background:rgba(20,20,18,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12)}
+.pw-t{display:flex;justify-content:space-between;align-items:center}
+.logo.lm{height:12px}
+.lab2{font:500 10px "Barlow Semi Condensed";letter-spacing:.18em;text-transform:uppercase;color:rgba(232,227,214,.7)}
+.pw-n{display:flex;align-items:baseline;gap:8px;margin-top:6px}
+.pw-n b{font:300 30px/1 "Barlow Semi Condensed";color:#fff;font-variant-numeric:tabular-nums}
+.pw-n span{font-size:12px;color:rgba(232,227,214,.75)}
+.pbar{height:4px;border-radius:4px;background:rgba(255,255,255,.15);margin-top:9px;overflow:hidden}
+.pbar i{display:block;height:100%;width:99%;background:#a9b884;border-radius:4px;transition:width .6s ease,background .4s}
+.pw.zero .pw-n b{color:#e8e3d6}.pw.zero .pbar i{background:#e8e3d6}
+.grid{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 11px;margin-top:18px}
+.ap{display:flex;flex-direction:column;align-items:center;gap:5px;font:500 10px -apple-system,Inter,sans-serif;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.ic{position:relative;width:100%;aspect-ratio:1;border-radius:23%;display:grid;place-items:center;font:500 19px "Barlow Semi Condensed";color:#f2efe6;background:linear-gradient(160deg,rgba(70,70,62,.85),rgba(22,22,19,.9));box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 4px 10px rgba(0,0,0,.35);transition:filter .5s,transform .45s cubic-bezier(.3,1.4,.5,1)}
+.ic .ico{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;object-fit:cover}
+.ic:has(.ico){background:none;box-shadow:0 3px 8px rgba(0,0,0,.35)}
+.ic .lk{position:absolute;inset:0;display:grid;place-items:center;border-radius:inherit;background:rgba(0,0,0,.55);opacity:0;transform:scale(.6);transition:opacity .3s,transform .4s cubic-bezier(.3,1.5,.5,1)}
+.ap .ic{transition:filter .8s ease}
+.ap.locked .ic{filter:brightness(.38) saturate(.55)}
+.ap>span{display:block;max-width:118%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.ap span .hg{display:inline-block;width:0;opacity:0;overflow:hidden;vertical-align:-1px;transition:width .4s,opacity .4s,margin .4s}
+.ap.locked span .hg{width:9px;opacity:1;margin-right:3px}
+.ap.locked span{opacity:.85}
+@keyframes shake{20%{transform:rotate(-6deg)}40%{transform:rotate(6deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(3deg)}}
+.dots2{position:relative;display:flex;justify-content:center;gap:6px;margin-top:16px}
+.dots2 i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.35)}.dots2 i.on{background:#fff}
+.dock{position:absolute;left:4.5%;right:4.5%;bottom:3.5%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;padding:11px;border-radius:30px;background:rgba(40,40,36,.45);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.1)}
+.dock .ap span{display:none}
+.lockcard{position:absolute;left:5%;right:5%;bottom:3.5%;z-index:4;padding:18px 16px 16px;border-radius:28px;background:rgba(12,12,10,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(232,227,214,.16);text-align:center;color:var(--ink);transform:translateY(130%);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.lockcard.show{transform:none}
+.lockcard b{display:block;margin-top:6px;font:400 21px "Barlow Semi Condensed"}
+.lockcard p{margin:6px 0 12px;font-size:12.5px;color:#cfcabd;line-height:1.4}
+.earn{display:inline-block;font:500 10.5px "Barlow Semi Condensed";letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(232,227,214,.22);border-radius:99px;padding:8px 12px}
+.inapp{background:radial-gradient(130% 60% at 50% 0%,#1e1f18,#0a0a09 70%);color:var(--ink)}
+.ia-top{display:flex;justify-content:space-between;align-items:center}
+.inapp h4{margin:10px 0 2px;font:400 28px "Barlow Semi Condensed"}
+.ia-sub{margin:0 0 10px;font-size:12px;color:var(--mute)}
+.ia-card{border:1px solid rgba(232,227,214,.12);background:rgba(232,227,214,.04);border-radius:18px;padding:12px 14px}
+.ia-seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:8px;padding:3px;border-radius:99px;border:1px solid rgba(232,227,214,.12)}
+.ia-seg span{text-align:center;font:400 13px "Barlow Semi Condensed";padding:5px 0;border-radius:99px;color:var(--mute)}
+.ia-seg span.on{background:var(--ink);color:var(--bg)}
+.ia-list{border:1px solid rgba(232,227,214,.12);border-radius:18px;overflow:hidden}
+.ia-row{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;padding:5px 12px;border-bottom:1px solid rgba(232,227,214,.08);cursor:pointer;font:400 14px Inter;color:var(--ink)}
+.ia-row:last-child{border-bottom:0}
+.ia-row .mi img{width:100%;height:100%;display:block;border-radius:inherit}
+.ia-row .mi{overflow:hidden;width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font:500 12px "Barlow Semi Condensed";background:linear-gradient(160deg,#3e3e36,#1c1c18)}
+.ia-row span{flex:1}
+.tg{position:relative;flex:none;width:38px;height:22px;border-radius:99px;background:rgba(232,227,214,.18);transition:background .3s}
+.tg::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .3s cubic-bezier(.3,1.3,.5,1)}
+.tg.on{background:#8a9a63}.tg.on::after{transform:translateX(16px)}
+.ia-earn{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.ia-earn b{display:block;font:400 15px "Barlow Semi Condensed"}.ia-earn span{font-size:11px;color:var(--mute)}
+.swipe{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:20px}
+.swipe button{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;color:var(--ink)}
+.swipe button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.swipe .lab{font-size:11px;min-width:30ch;text-align:center;white-space:nowrap}
+@media(max-width:900px){.lgrid{grid-template-columns:minmax(0,1fr)}.devwrap{order:-1;width:min(82%,310px)}}
+
+@media(min-width:901px){.lgrid{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)!important}}
+.duo2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,40px);width:100%!important;max-width:620px}
+.pf{margin:0}
+.pf figcaption{margin-top:16px;display:flex;gap:10px;align-items:baseline;justify-content:center;font:300 18px "Barlow Semi Condensed";color:#d7d2c5}
+.one{position:absolute;inset:0}
+.one>.page{position:absolute;inset:0;padding:19% 7% 6%}
+.grid{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:10%!important;row-gap:11px!important;margin-top:16px!important;padding:0 2%}
+.ap{font-size:8.5px!important;gap:4px!important}
+.dock{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:10%!important;padding:9px 6%!important}
+.pw-n b{font-size:24px!important}
+.pw{padding:10px 12px!important;border-radius:18px!important}
+.inapp h4{font-size:22px!important}
+.ia-row{font-size:12px!important;padding:4px 10px!important}
+.ia-row .mi{width:22px!important;height:22px!important}
+.tg{width:32px!important;height:19px!important}.tg::after{width:15px!important;height:15px!important}.tg.on::after{transform:translateX(13px)!important}
+.sbar{font-size:12px!important}
+@media(max-width:900px){.duo2{max-width:560px;margin:0 auto}}
+@media(max-width:560px){.duo2{gap:12px}.pf figcaption{font-size:14px}}
+
+.pf .box{position:relative;width:100%;height:calc(300px * 149.6 / 71.5 * var(--k,1))}
+.pf .scaler{position:absolute;top:0;left:0;width:300px;transform:scale(var(--k,1));transform-origin:top left}
+.pf .iphone{padding:9px;border-radius:52px;background:#050505;box-shadow:0 0 0 1.5px #4a4a47,0 0 0 3px #161615,0 40px 80px rgba(0,0,0,.6)}
+.pf .iphone>i{display:none}
+.pf .glass{border-radius:43px}
+footer{border-top:1px solid var(--line);padding:34px 0 40px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px}
+footer .logo{height:18px}
+@media(max-width:900px){.ogrid,.jgrid{grid-template-columns:minmax(0,1fr)}.pillars{grid-template-columns:repeat(2,minmax(0,1fr))}.strip{grid-template-columns:repeat(3,minmax(0,1fr))}.strip div:nth-child(n+4){display:none}.photo{aspect-ratio:16/11}}
+@media(max-width:600px){.cta-s{display:none}.pillars{grid-template-columns:minmax(0,1fr)}.rules li{grid-template-columns:minmax(0,1fr);gap:6px}.stats b{font-size:24px}.hero{padding-bottom:40px}.chap{top:78px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a href="#top" aria-label="VLT home"><svg class="logo" viewBox="26.0 23.2 414.2 120.8" role="img" aria-label="VLT"><g fill="currentColor"><g ><polygon points="280.25,142.25 315.00,142.25 374.25,47.50 424.00,47.25 439.25,24.50 303.75,24.50 283.75,43.75 280.75,47.25 338.00,47.25 338.75,47.75 338.75,48.75 299.25,112.00 280.25,141.25"/><polygon points="285.00,118.25 191.50,118.00 191.00,117.50 191.25,116.25 228.75,58.25 249.75,24.50 169.50,24.25 166.50,26.00 89.25,86.25 67.50,102.50 50.25,124.25 50.75,122.25 57.50,113.00 61.25,105.75 66.00,98.50 66.50,96.75 60.25,25.50 59.25,24.50 27.00,24.75 35.25,141.50 36.00,142.75 68.00,142.50 140.50,82.75 212.25,25.50 213.50,26.00 165.50,101.50 159.00,112.50 140.25,141.50 140.25,142.25 259.25,142.50"/></g><polygon points="65.09,92.48 71.41,96.52 41.00,137.25" fill="var(--bg)"/><polygon points="343.00,121.62 364.38,121.62 351.12,143.00 329.75,143.00" /></g></svg></a>
+    <div class="navr">
+      <a class="cta-s" href="#join">join vlt</a>
+      <button class="menu-b" id="menuBtn" aria-expanded="false" aria-controls="overlay">Menu +</button>
+    </div>
+  </div>
+</nav>
+<div class="overlay" id="overlay" role="dialog" aria-label="Menu">
+  <button class="menu-b close" id="closeBtn">Close ×</button>
+  <a href="#top"><span>001</span>home</a>
+  <a href="#origin"><span>002</span>the standard</a>
+  <a href="#app"><span>003</span>lock screen</a>
+  <a href="#lock"><span>004</span>app lock</a>
+  <a href="#code"><span>005</span>the code</a>
+  <a href="#join"><span>006</span>join vlt</a>
+  <div class="meta lab"><span>crew@joinvlt.app</span><a style="font:inherit;display:inline" href="https://www.instagram.com/vlt.app/" target="_blank" rel="noopener noreferrer">instagram @vlt.app</a></div>
+</div>
+<div class="rail" aria-hidden="true">
+  <a href="#top" data-s="top">Home</a><a href="#origin" data-s="origin">Standard</a><a href="#app" data-s="app">Lock screen</a><a href="#lock" data-s="lock">App lock</a><a href="#code" data-s="code">Code</a><a href="#join" data-s="join">Join</a>
+</div>
+
+<main>
+<section class="hero" id="top">
+  <div class="bg" role="img" aria-label="A runner on a wet city street at night"></div>
+  <div class="lab chap">ch. 001 / own your day</div>
+  <div class="wrap hgrid">
+    <div class="htext">
+      <div class="hmeta lab"><span><span class="dot"></span>signal · live</span><span id="clock">00:00:00 EST</span><span>edition · 001</span></div>
+      <h1>Own your day.</h1>
+      <p class="lab" style="margin:0;color:var(--ink)">Less screen. More life.</p>
+      <p>VLT turns your day into five standards and puts your progress, screen time and streak on your lock screen. Hit your standards, put the phone down, go live.</p>
+      <div class="row">
+        <a class="btn store appb" href="#join" aria-label="VLT is coming soon to the App Store"><img class="appi" src="img/app-icon.png" alt="VLT app icon" width="44" height="44"><span class="appt"><small><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M16.4 12.7c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9c-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.5 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>Coming soon to the</small><b>App Store</b></span></a>
+        <a class="btn ghost" href="#join" style="height:64px">Join VLT</a>
+      </div>
+    </div>
+    <div class="phone hphone"><img src="img/phone-app2.jpg" alt="VLT app Today screen showing 3 of 5 daily standards, a 12 day streak, steps and screen time left"></div>
+  </div>
+</section>
+
+<section class="band origin" id="origin">
+  <div class="lab chap">ch. 002 / the standard</div>
+  <div class="wrap ogrid">
+    <div>
+      <h2 class="rv">Five standards.<br>Every day. <span class="rot" id="rot">No excuses.</span></h2>
+      <p class="lede rv">Your day isn't measured in likes. It's measured in what you actually did. Five daily standards, one score, and a streak worth protecting.</p>
+      <p class="lab rv" style="margin:0 0 6px;color:var(--ink)">Tap to check them off · pick your five, more standards coming</p>
+      <ul class="std" id="std">
+        <li class="rv"><button type="button" role="checkbox" aria-checked="true"><i></i><div><b>Train for 45 minutes</b><span class="src"><em>Apple Health</em><em>WHOOP</em></span></div></button></li>
+        <li class="rv"><button type="button" role="checkbox" aria-checked="true"><i></i><div><b>Run 5 km</b><span class="src"><em>Strava</em></span></div></button></li>
+        <li class="rv"><button type="button" role="checkbox" aria-checked="false"><i></i><div><b>10,000 steps</b><span class="src"><em>Apple Watch</em><em>Apple Health</em></span></div></button></li>
+        <li class="rv"><button type="button" role="checkbox" aria-checked="true"><i></i><div><b>Screen time under 5 hours</b><span class="src"><em>iPhone Screen Time</em></span></div></button></li>
+        <li class="rv"><button type="button" role="checkbox" aria-checked="false"><i></i><div><b>Daily reflection</b><span class="src"><em>In VLT</em><em>Evening · 5 min</em></span></div></button></li>
+      </ul>
+    </div>
+    <div class="score" data-z aria-live="polite">
+      <div class="ringwrap"><svg viewBox="0 0 200 200" class="ring" aria-hidden="true"><circle cx="100" cy="100" r="86" class="trk"/><circle cx="100" cy="100" r="86" class="bar" id="bar"/></svg>
+      <div class="sc-mid"><b id="scN">3/5</b><span class="lab">daily standards</span></div></div>
+      <p class="sc-msg" id="scMsg">Two to go. Finish strong.</p>
+      <div class="sc-rows">
+        <div><span class="lab">Streak</span><b id="streak">12 days</b></div>
+        <div><span class="lab">Screen time</span><b>1h 47m left</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band app" id="app">
+  <div class="lab chap">ch. 003 / the lock screen</div>
+  <div class="wrap">
+    <div class="apphead">
+      <p class="lab rv" style="margin:0 0 22px">every time you pick up your phone</p>
+      <h2 class="big" data-z>Your progress, <em>before</em> the scroll.</h2>
+      <p class="lede rv" style="margin:0 auto">VLT lives on your lock screen, so the first thing you see isn't a feed. It's how far you are from owning your day.</p>
+    </div>
+    <div class="scrolly">
+      <div class="steps">
+        <article class="step on" data-i="0"><span class="lab">i / lock screen</span><h3>Five boxes. One glance.</h3><p>Your standards and today's score sit right under the clock. No unlocking, no app to open.</p></article>
+        <article class="step" data-i="1"><span class="lab">ii / the app</span><h3>Know what's left.</h3><p>Screen time left, your streak, steps and every standard, synced from the apps you already use. One look and you know where the day stands.</p></article>
+        <article class="step" data-i="2"><span class="lab">iii / home screen</span><h3>Every day, mapped.</h3><p>Home screen widgets track your standards, steps toward 10K, and light up every day you owned it.</p></article>
+      </div>
+      <div class="stage">
+        <div class="phone shots" data-z>
+          <img class="on" src="img/phone-lock2.jpg" alt="Lock screen with VLT widgets showing 3 of 5 standards, a 12 day streak and screen time left">
+          <img src="img/phone-app2.jpg" alt="VLT app showing 3 of 5 standards, a 12 day streak, steps and 1 hour 47 minutes of screen time left" loading="lazy">
+          <img src="img/phone-home2.jpg" alt="Home screen with VLT standards, steps and calendar widgets" loading="lazy">
+        </div>
+        <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+      </div>
+    </div>
+    <div class="compat">
+      <p class="lab rv">works with what you already use</p>
+      <div class="marks">
+        <span class="rv mk"><img alt="" src="img/logos/applehealth.png" data-opt>Apple Health</span><span class="rv mk"><img alt="" src="img/logos/applewatch.png" data-opt>Apple Watch</span><span class="rv mk"><img alt="" src="img/logos/strava.png" data-opt>Strava</span><span class="rv mk"><img alt="" src="img/logos/whoop.png" data-opt>WHOOP</span><span class="rv mk"><img alt="" src="img/logos/oura.png" data-opt>Oura</span><span class="rv mk"><img alt="" src="img/logos/iphonescreentime.png" data-opt>iPhone Screen Time</span>
+      </div>
+      <p class="alt rv">Planned integrations. Final list confirmed at launch.</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="band lock" id="lock">
+  <div class="lab chap">ch. 004 / app lock</div>
+  <div class="wrap lgrid">
+    <div>
+      <p class="lab rv" style="margin:0 0 18px">when your time's up</p>
+      <h2 class="rv">Hit your limit.<br><span style="color:var(--mute);font-style:italic">The feed goes dark.</span></h2>
+      <p class="lede rv">Pick the apps. Set your daily limit. The second you hit it, every app you chose locks until tomorrow. All your social media, gone. Want time back? Earn it by hitting your standards.</p>
+      <ol class="how">
+        <li class="rv"><span>01</span><div><b>Choose your apps</b><em>Instagram, TikTok, YouTube, whatever pulls you in. You pick.</em></div></li>
+        <li class="rv"><span>02</span><div><b>Set your limit</b><em>One daily screen time budget, counted live.</em></div></li>
+        <li class="rv"><span>03</span><div><b>Earn it back</b><em>Hit 2 more standards, unlock 15 minutes.</em></div></li>
+      </ol>
+    </div>
+    <div class="devwrap duo2" data-z>
+      <figure class="pf">
+        <div class="box"><div class="scaler"><div class="iphone"><i class="btn-a"></i><i class="btn-b"></i><i class="btn-c"></i><i class="btn-d"></i><div class="glass"><div class="island"></div><div class="sbar"><span>9:41</span><span class="sb-r"><svg viewBox="0 0 18 12" width="17" height="11" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg><svg viewBox="0 0 16 12" width="15" height="11" aria-hidden="true"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.5 6.9a6.4 6.4 0 0 1 9 0l-1.5 1.5a4.3 4.3 0 0 0-6 0zM1.2 4.6a9.6 9.6 0 0 1 13.6 0l-1.5 1.5a7.5 7.5 0 0 0-10.6 0z" fill="currentColor"/></svg><svg viewBox="0 0 27 12" width="25" height="11" aria-hidden="true"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="17" height="8" rx="2" fill="currentColor"/><rect x="24.5" y="4" width="1.8" height="4" rx=".9" fill="currentColor" opacity=".45"/></svg></span></div>
+          <div class="one"><div class="page home">
+              <div class="wall"></div>
+              <div class="pw" id="pw">
+                <div class="pw-t"><svg class="logo lm" viewBox="26.0 23.2 414.2 120.8" role="img" aria-label="VLT"><g fill="currentColor"><g ><polygon points="280.25,142.25 315.00,142.25 374.25,47.50 424.00,47.25 439.25,24.50 303.75,24.50 283.75,43.75 280.75,47.25 338.00,47.25 338.75,47.75 338.75,48.75 299.25,112.00 280.25,141.25"/><polygon points="285.00,118.25 191.50,118.00 191.00,117.50 191.25,116.25 228.75,58.25 249.75,24.50 169.50,24.25 166.50,26.00 89.25,86.25 67.50,102.50 50.25,124.25 50.75,122.25 57.50,113.00 61.25,105.75 66.00,98.50 66.50,96.75 60.25,25.50 59.25,24.50 27.00,24.75 35.25,141.50 36.00,142.75 68.00,142.50 140.50,82.75 212.25,25.50 213.50,26.00 165.50,101.50 159.00,112.50 140.25,141.50 140.25,142.25 259.25,142.50"/></g><polygon points="65.09,92.48 71.41,96.52 41.00,137.25" fill="var(--bg)"/><polygon points="343.00,121.62 364.38,121.62 351.12,143.00 329.75,143.00" /></g></svg><span class="lab2">Screen time</span></div>
+                <div class="pw-n"><b id="cd">4h 57m</b><span id="cdl">of 5h limit</span></div>
+                <div class="pbar"><i id="pfill"></i></div>
+              </div>
+              <div class="grid" id="grid"></div>
+              
+              <div class="dock" id="dock"></div>
+              
+            </div>
+            </div><div class="homebar"></div></div></div></div></div>
+        <figcaption><span class="lab">01</span>Hit 5h. The feed goes dark.</figcaption>
+      </figure>
+      <figure class="pf">
+        <div class="box"><div class="scaler"><div class="iphone"><i class="btn-a"></i><i class="btn-b"></i><i class="btn-c"></i><i class="btn-d"></i><div class="glass"><div class="island"></div><div class="sbar"><span>9:41</span><span class="sb-r"><svg viewBox="0 0 18 12" width="17" height="11" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg><svg viewBox="0 0 16 12" width="15" height="11" aria-hidden="true"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.5 6.9a6.4 6.4 0 0 1 9 0l-1.5 1.5a4.3 4.3 0 0 0-6 0zM1.2 4.6a9.6 9.6 0 0 1 13.6 0l-1.5 1.5a7.5 7.5 0 0 0-10.6 0z" fill="currentColor"/></svg><svg viewBox="0 0 27 12" width="25" height="11" aria-hidden="true"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="17" height="8" rx="2" fill="currentColor"/><rect x="24.5" y="4" width="1.8" height="4" rx=".9" fill="currentColor" opacity=".45"/></svg></span></div>
+          <div class="one"><div class="page inapp">
+              <div class="ia-top"><svg class="logo lm" viewBox="26.0 23.2 414.2 120.8" role="img" aria-label="VLT"><g fill="currentColor"><g ><polygon points="280.25,142.25 315.00,142.25 374.25,47.50 424.00,47.25 439.25,24.50 303.75,24.50 283.75,43.75 280.75,47.25 338.00,47.25 338.75,47.75 338.75,48.75 299.25,112.00 280.25,141.25"/><polygon points="285.00,118.25 191.50,118.00 191.00,117.50 191.25,116.25 228.75,58.25 249.75,24.50 169.50,24.25 166.50,26.00 89.25,86.25 67.50,102.50 50.25,124.25 50.75,122.25 57.50,113.00 61.25,105.75 66.00,98.50 66.50,96.75 60.25,25.50 59.25,24.50 27.00,24.75 35.25,141.50 36.00,142.75 68.00,142.50 140.50,82.75 212.25,25.50 213.50,26.00 165.50,101.50 159.00,112.50 140.25,141.50 140.25,142.25 259.25,142.50"/></g><polygon points="65.09,92.48 71.41,96.52 41.00,137.25" fill="var(--bg)"/><polygon points="343.00,121.62 364.38,121.62 351.12,143.00 329.75,143.00" /></g></svg><span class="lab2">Focus</span></div>
+              <h4>App Lock</h4>
+              <p class="ia-sub">Locks when you hit your daily limit.</p>
+              <div class="ia-card"><span class="lab2">Daily limit</span><div class="ia-seg"><span>3h</span><span>4h</span><span class="on">5h</span><span>6h</span></div></div>
+              <span class="lab2" style="display:block;margin:16px 4px 8px">Apps to lock</span>
+              <div class="ia-list" id="ialist"></div>
+              <div class="ia-card ia-earn"><div><b>Earn time back</b><span>2 standards = 15 min</span></div><i class="tg on"></i></div>
+            </div><div class="homebar"></div></div></div></div></div>
+        </div><figcaption><span class="lab">02</span>Pick what locks</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<div class="strip" aria-label="VLT photo strip">
+  <div data-z style="background-image:url(img/night-runner.jpg)"></div>
+  <div data-z style="background-image:url(img/crew.jpg)"></div>
+  <div data-z style="background-image:url(img/gym.jpg)"></div>
+  <div data-z style="background-image:url(img/sweat.jpg)"></div>
+  <div data-z style="background-image:url(img/cap.jpg)"></div>
+</div>
+
+<section class="band" id="code">
+  <div class="lab chap">ch. 005 / the code</div>
+  <div class="wrap">
+    <h2 class="rv">The code.</h2>
+    <ol class="rules">
+      <li class="rv"><span>00.1</span><div><strong>Show up early.</strong><em>The streets are quiet before the world wakes up. That's the point.</em></div></li>
+      <li class="rv"><span>00.2</span><div><strong>No audience needed.</strong><em>Discipline counts most when nobody's posting it.</em></div></li>
+      <li class="rv"><span>00.3</span><div><strong>Phone down, pace up.</strong><em>Log the run, then put it away.</em></div></li>
+      <li class="rv"><span>00.4</span><div><strong>Nobody runs alone.</strong><em>The crew waits at the turnaround.</em></div></li>
+      <li class="rv"><span>00.5</span><div><strong>Rest is training.</strong><em>Recover like it's part of the plan, because it is.</em></div></li>
+    </ol>
+    <p class="close-line rv">Carry it past the finish.</p>
+  </div>
+</section>
+<div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+
+<section class="band join" id="join">
+  <div class="lab chap">ch. 006 / signal</div>
+  <div class="wrap jgrid">
+    <div>
+      <h2 class="rv">Join VLT.</h2>
+      <p class="lede">The app is almost here. Get early access before it hits the App Store, plus first word on crew runs and drops. No spam. We'd rather you were outside.</p>
+      <p class="lede" style="color:var(--ink)">Set the standard. Keep the streak. Live the life you keep scrolling past.</p>
+      <a class="btn store ghost" href="#f" style="margin:6px 0 18px"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M16.4 12.7c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9c-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.5 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>Coming soon · App Store</a>
+      <p class="alt">Or reach us directly: crew@joinvlt.app</p>
+    </div>
+    <form id="f" novalidate>
+      <label for="name">Name</label>
+      <input id="name" name="name" autocomplete="name" maxlength="80" placeholder="Your name">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@email.com" required>
+      <button class="btn" type="submit" style="width:100%;margin-top:10px">Join VLT</button>
+      <p class="msg" id="msg" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <svg class="logo" viewBox="26.0 23.2 414.2 120.8" role="img" aria-label="VLT"><g fill="currentColor"><g ><polygon points="280.25,142.25 315.00,142.25 374.25,47.50 424.00,47.25 439.25,24.50 303.75,24.50 283.75,43.75 280.75,47.25 338.00,47.25 338.75,47.75 338.75,48.75 299.25,112.00 280.25,141.25"/><polygon points="285.00,118.25 191.50,118.00 191.00,117.50 191.25,116.25 228.75,58.25 249.75,24.50 169.50,24.25 166.50,26.00 89.25,86.25 67.50,102.50 50.25,124.25 50.75,122.25 57.50,113.00 61.25,105.75 66.00,98.50 66.50,96.75 60.25,25.50 59.25,24.50 27.00,24.75 35.25,141.50 36.00,142.75 68.00,142.50 140.50,82.75 212.25,25.50 213.50,26.00 165.50,101.50 159.00,112.50 140.25,141.50 140.25,142.25 259.25,142.50"/></g><polygon points="65.09,92.48 71.41,96.52 41.00,137.25" fill="var(--bg)"/><polygon points="343.00,121.62 364.38,121.62 351.12,143.00 329.75,143.00" /></g></svg>
+    <span class="lab">© 2026 VLT · Less screen. More life.</span>
+    <span class="lab"><a href="https://www.instagram.com/vlt.app/" target="_blank" rel="noopener noreferrer" style="text-decoration:none">@vlt.app</a> · crew@joinvlt.app</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
