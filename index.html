@@ -14,12 +14,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,300;0,400;0,500;1,300&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
 
-:root{color-scheme:dark;--bg:#0a0a09;--bg2:#121210;--ink:#e8e3d6;--mute:#9a968c;--dim:#5e5b53;--olive:#3b3d2e;--ox:#a33a25;--line:rgba(232,227,214,.14)}
+:root{color-scheme:dark;--bg:#0a0a09;--bg2:#121210;--ink:#e8e3d6;--mute:#9a968c;--dim:#5e5b53;--olive:#1f3a27;--ox:#a33a25;--line:rgba(232,227,214,.14)}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background:url(img/grain.png);opacity:.35;transform:translateZ(0)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background:url(img/grain.png);opacity:.1;transform:translateZ(0)}
 a{color:inherit}
 .cond{font-family:"Barlow Semi Condensed",Inter,sans-serif}
 .lab{font-family:"Barlow Semi Condensed",Inter,sans-serif;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
@@ -126,7 +126,7 @@ input::placeholder{color:var(--dim)}
 .std{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid var(--line)}
 .std li{display:flex;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
 .std i{flex:none;width:22px;height:22px;border:1px solid var(--dim);border-radius:4px;position:relative}
-.std li.ok i{background:#8a9a63;border-color:#8a9a63}
+.std li.ok i{background:#8fdca0;border-color:#8fdca0}
 .std li.ok i::after{content:"";position:absolute;left:7px;top:3px;width:6px;height:11px;border:solid var(--bg);border-width:0 2px 2px 0;transform:rotate(45deg)}
 .std b{display:block;font:400 21px/1.2 "Barlow Semi Condensed"}
 .std span{font-size:14px;color:var(--mute)}
@@ -157,7 +157,7 @@ h2.big em{color:var(--mute)}
 .std button:hover{background:rgba(232,227,214,.04)}
 .std button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .std button i{flex:none;width:24px;height:24px;border:1px solid var(--dim);border-radius:5px;position:relative;transition:background .25s,border-color .25s,transform .25s}
-.std button[aria-checked=true] i{background:#8a9a63;border-color:#8a9a63}
+.std button[aria-checked=true] i{background:#8fdca0;border-color:#8fdca0}
 .std button[aria-checked=true] i::after{content:"";position:absolute;left:8px;top:3px;width:6px;height:12px;border:solid var(--bg);border-width:0 2px 2px 0;transform:rotate(45deg)}
 .std button:active i{transform:scale(.88)}
 .std button[aria-checked=true] b{color:var(--ink)}
@@ -168,14 +168,14 @@ h2.big em{color:var(--mute)}
 .ring{width:min(100%,260px);display:block;margin:0 auto;transform:rotate(-90deg)}
 .ring circle{fill:none;stroke-width:12}
 .ring .trk{stroke:#23241b}
-.ring .bar{stroke:#a9b884;stroke-linecap:round;stroke-dasharray:540.4;stroke-dashoffset:216;transition:stroke-dashoffset .8s cubic-bezier(.2,.7,.2,1)}
+.ring .bar{stroke:#8fdca0;stroke-linecap:round;stroke-dasharray:540.4;stroke-dashoffset:216;transition:stroke-dashoffset .8s cubic-bezier(.2,.7,.2,1)}
 .ringwrap{position:relative;width:min(100%,260px);margin:0 auto}.ring{width:100%}.sc-mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .sc-mid b{font:300 64px/1 "Barlow Semi Condensed"}
 .sc-msg{margin:18px 0 18px;font:300 italic 22px "Barlow Semi Condensed";min-height:28px}
 .sc-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line);text-align:left}
 .sc-rows div{padding:14px 0 0}.sc-rows div+div{padding-left:16px;border-left:1px solid var(--line)}
 .sc-rows b{display:block;font:400 20px "Barlow Semi Condensed"}
-.score.done .ring .bar{stroke:#c9d6a0}
+.score.done .ring .bar{stroke:#b9ecc4}
 
 .apphead{text-align:center}
 .scrolly{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,6vw,90px);margin-top:40px;text-align:left}
@@ -216,7 +216,7 @@ h2.big em{color:var(--mute)}
 .pages{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .pages::-webkit-scrollbar{display:none}
 .page{position:relative;flex:0 0 100%;min-width:0;scroll-snap-align:start;padding:19% 6.5% 6%;overflow:hidden}
-.wall{position:absolute;inset:0;background:url(img/hero-run.jpg) 58% 50%/cover;transform:scale(1.15)}
+.wall{position:absolute;inset:0;background:url(img/r2/w-ribbon.jpg) 50% 30%/cover}
 .wall::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.15) 40%,rgba(0,0,0,.55))}
 .pw{position:relative;border-radius:22px;padding:12px 14px;background:rgba(20,20,18,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12)}
 .pw-t{display:flex;justify-content:space-between;align-items:center}
@@ -226,7 +226,7 @@ h2.big em{color:var(--mute)}
 .pw-n b{font:300 30px/1 "Barlow Semi Condensed";color:#fff;font-variant-numeric:tabular-nums}
 .pw-n span{font-size:12px;color:rgba(232,227,214,.75)}
 .pbar{height:4px;border-radius:4px;background:rgba(255,255,255,.15);margin-top:9px;overflow:hidden}
-.pbar i{display:block;height:100%;width:99%;background:#a9b884;border-radius:4px;transition:width .6s ease,background .4s}
+.pbar i{display:block;height:100%;width:99%;background:#8fdca0;border-radius:4px;transition:width .6s ease,background .4s}
 .pw.zero .pw-n b{color:#e8e3d6}.pw.zero .pbar i{background:#e8e3d6}
 .grid{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 11px;margin-top:18px}
 .ap{display:flex;flex-direction:column;align-items:center;gap:5px;font:500 10px -apple-system,Inter,sans-serif;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)}
@@ -266,7 +266,7 @@ h2.big em{color:var(--mute)}
 .ia-row span{flex:1}
 .tg{position:relative;flex:none;width:38px;height:22px;border-radius:99px;background:rgba(232,227,214,.18);transition:background .3s}
 .tg::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .3s cubic-bezier(.3,1.3,.5,1)}
-.tg.on{background:#8a9a63}.tg.on::after{transform:translateX(16px)}
+.tg.on{background:#8fdca0}.tg.on::after{transform:translateX(16px)}
 .ia-earn{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
 .ia-earn b{display:block;font:400 15px "Barlow Semi Condensed"}.ia-earn span{font-size:11px;color:var(--mute)}
 .swipe{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:20px}
@@ -305,6 +305,50 @@ footer .logo{height:18px}
 @media(max-width:900px){.ogrid,.jgrid{grid-template-columns:minmax(0,1fr)}.pillars{grid-template-columns:repeat(2,minmax(0,1fr))}.strip{grid-template-columns:repeat(3,minmax(0,1fr))}.strip div:nth-child(n+4){display:none}.photo{aspect-ratio:16/11}}
 @media(max-width:600px){.cta-s{display:none}.pillars{grid-template-columns:minmax(0,1fr)}.rules li{grid-template-columns:minmax(0,1fr);gap:6px}.stats b{font-size:24px}.hero{padding-bottom:40px}.chap{top:78px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.g{color:#8fdca0}.cats{display:grid;gap:8px;margin-top:18px;font-size:14px;color:var(--mute)}.cats b{color:var(--ink);font-weight:600;margin-right:6px}
+
+.dev{position:relative;padding:3%;border-radius:17.3% / 8.2%;background:#050505;box-shadow:0 0 0 1.5px #4a4a47,0 0 0 3px #161615,0 40px 80px rgba(0,0,0,.6)}
+.dev>i{display:none}
+.dev .scr{position:relative;border-radius:15.2% / 7%;overflow:hidden;background:#000;height:100%}
+.hphone.dev .scr{height:auto}
+.dev img{border-radius:0!important;box-shadow:none!important}
+.dev .island{z-index:7}.dev .sbar{z-index:7;font-size:13px}
+.shots.dev .scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hphone.dev{max-width:340px;align-self:start}
+@media(max-width:900px){.hgrid{display:flex!important;flex-direction:column;align-items:stretch!important}.htext>h1{text-align:left;align-self:flex-start;margin-left:0}.htext{display:contents}.htext>.hmeta{order:1}.htext>h1{order:2}.hphone.dev{order:3;max-width:250px;margin:6px 0 18px;align-self:center}.htext>p,.htext>.row{order:4}}
+.pw-t .lab2{color:rgba(255,255,255,.7);font:600 9px Inter,sans-serif!important;letter-spacing:.06em}
+.pw-n{justify-content:flex-start}.pw-n b{color:#fff!important;font:600 26px/1 Inter,sans-serif!important;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.pw-apps{font-size:9px!important;color:rgba(255,255,255,.6)!important}
+.pbar i{background:#8fdca0!important}
+.pw.zero .pw-n b{color:#fff!important}.pw.zero .pbar i{background:rgba(255,255,255,.4)!important}.pw.zero #cdl{color:#8fdca0}.pw-n span{font:500 11px Inter,sans-serif!important;color:rgba(255,255,255,.65)!important}
+.r2{background:#040405;font-family:Inter,sans-serif}
+.r2-wv{position:absolute;inset:0;background:radial-gradient(120% 40% at 10% 30%,rgba(255,255,255,.09),transparent 60%),radial-gradient(90% 30% at 90% 75%,rgba(255,255,255,.06),transparent 60%)}
+.r2>*{position:relative}
+.r2 .ia-top h4{font:700 22px/1 Inter,sans-serif;margin:0;letter-spacing:-.5px}
+.r2 .ia-card{border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);margin-top:12px}
+.r2 .lab2{font:600 9px Inter,sans-serif;letter-spacing:.04em;text-transform:none;color:rgba(242,242,240,.55)}
+.ia-seg.five{grid-template-columns:repeat(5,1fr);border:0;background:rgba(255,255,255,.06)}
+.r2 .ia-seg span{font:600 11px Inter,sans-serif;color:rgba(242,242,240,.6)}.r2 .ia-seg span.on{background:#f2f2f0;color:#000}
+.ia-use{display:flex;justify-content:space-between;margin-top:10px}.ia-use span{display:block;font-size:9px;color:rgba(242,242,240,.5)}.ia-use b{font:700 13px Inter,sans-serif;color:#fff}
+.r2 .ia-list{border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.r2 .ia-row{font:600 12px Inter,sans-serif!important;color:#fff}
+.r2 .ia-earn b{font:700 12px Inter,sans-serif}.r2 .ia-earn span{font-size:10px;color:rgba(242,242,240,.6)}
+.ia-tabs{position:absolute!important;left:6%;right:6%;bottom:3.2%;display:flex;justify-content:space-around;background:#0e0f12;border:1px solid rgba(255,255,255,.1);border-radius:99px;padding:6px 4px}
+.ia-tabs span{font:600 9px Inter,sans-serif;color:rgba(242,242,240,.45);padding:4px 9px;border-radius:99px}.ia-tabs span.on{background:#f2f2f0;color:#000}
+.tg{background:rgba(255,255,255,.18)!important}.tg.on{background:#8fdca0!important}.tg.on::after{background:#fff!important}
+.tg.big{transform:scale(1.15)}
+.r2 .ia-row{padding:2.5px 10px!important}.r2 .ia-card{padding:10px 12px}.r2 .ia-earn{margin-top:8px}.r2 .ia-earn>div>span{display:block;margin-top:2px}.ia-use b.g,.r2 .ia-earn span.g{color:#8fdca0!important}.r2 .ia-top h4{color:#fff}
+.ia-tabs{bottom:2.4%!important;padding:5px 4px!important}
+
+.score{background:radial-gradient(70% 55% at 50% 32%,rgba(170,235,190,.10),transparent 70%),rgba(22,23,26,.7)!important;border:1px solid rgba(255,255,255,.1)!important;backdrop-filter:blur(20px);font-family:Inter,sans-serif}
+.ring .sg{fill:none;stroke:rgba(255,255,255,.10);stroke-width:10;stroke-linecap:round;transition:stroke .5s,filter .5s}
+.ring .sg.on{stroke:#f4f4f2;filter:url(#rgl)}
+.score.done .ring .sg.on{stroke:#8fdca0}
+.sc-mid b{font:800 62px/1 Inter,sans-serif!important;letter-spacing:-3px;color:#f4f4f2}
+.sc-mid .lab{font:600 10px Inter,sans-serif!important;letter-spacing:.12em;color:rgba(244,244,242,.55)}
+.sc-msg{font:600 16px Inter,sans-serif!important;font-style:normal!important;color:#9fe0ae}
+.sc-rows b{font:700 18px Inter,sans-serif!important;color:#f4f4f2}
+.sc-rows .lab{font:600 10px Inter,sans-serif!important;letter-spacing:.08em}
 </style>
 </head>
 <body>
@@ -340,13 +384,13 @@ footer .logo{height:18px}
       <div class="hmeta lab"><span><span class="dot"></span>signal · live</span><span id="clock">00:00:00 EST</span><span>edition · 001</span></div>
       <h1>Own your day.</h1>
       <p class="lab" style="margin:0;color:var(--ink)">Less screen. More life.</p>
-      <p>VLT turns your day into five standards and puts your progress, screen time and streak on your lock screen. Hit your standards, put the phone down, go live.</p>
+      <p>VLT turns your day into five standards and locks the apps that eat your time. Every standard you hit earns <b class="g">+12 min</b> back. All five earn the full <b class="g">hour</b>.</p>
       <div class="row">
         <a class="btn store appb" href="#join" aria-label="VLT is coming soon to the App Store"><img class="appi" src="img/app-icon.png" alt="VLT app icon" width="44" height="44"><span class="appt"><small><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M16.4 12.7c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9c-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.5 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>Coming soon to the</small><b>App Store</b></span></a>
         <a class="btn ghost" href="#join" style="height:64px">Join VLT</a>
       </div>
     </div>
-    <div class="phone hphone"><img src="img/phone-app2.jpg" alt="VLT app Today screen showing 3 of 5 daily standards, a 12 day streak, steps and screen time left"></div>
+    <div class="phone hphone dev"><i class="sb1"></i><i class="sb2"></i><i class="sb3"></i><i class="sb4"></i><div class="scr"><div class="island"></div><div class="sbar"><span>9:41</span><span class="sb-r"><svg viewBox="0 0 18 12" width="17" height="11" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg><svg viewBox="0 0 16 12" width="15" height="11" aria-hidden="true"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.5 6.9a6.4 6.4 0 0 1 9 0l-1.5 1.5a4.3 4.3 0 0 0-6 0zM1.2 4.6a9.6 9.6 0 0 1 13.6 0l-1.5 1.5a7.5 7.5 0 0 0-10.6 0z" fill="currentColor"/></svg><svg viewBox="0 0 27 12" width="25" height="11" aria-hidden="true"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="17" height="8" rx="2" fill="currentColor"/><rect x="24.5" y="4" width="1.8" height="4" rx=".9" fill="currentColor" opacity=".45"/></svg></span></div><img src="img/r2/hero.jpg" alt="VLT app Today screen: 3 of 5 standards, 36 minutes earned, 1 hour 48 minutes of screen time left"></div></div>
   </div>
 </section>
 
@@ -356,22 +400,23 @@ footer .logo{height:18px}
     <div>
       <h2 class="rv">Five standards.<br>Every day. <span class="rot" id="rot">No excuses.</span></h2>
       <p class="lede rv">Your day isn't measured in likes. It's measured in what you actually did. Five daily standards, one score, and a streak worth protecting.</p>
-      <p class="lab rv" style="margin:0 0 6px;color:var(--ink)">Tap to check them off · pick your five, more standards coming</p>
+      <p class="lab rv" style="margin:0 0 6px;color:var(--ink)">Tap to check them off · pick 5 from 17+ or write your own</p>
       <ul class="std" id="std">
-        <li class="rv"><button type="button" role="checkbox" aria-checked="true"><i></i><div><b>Train for 45 minutes</b><span class="src"><em>Apple Health</em><em>WHOOP</em></span></div></button></li>
-        <li class="rv"><button type="button" role="checkbox" aria-checked="true"><i></i><div><b>Run 5 km</b><span class="src"><em>Strava</em></span></div></button></li>
-        <li class="rv"><button type="button" role="checkbox" aria-checked="false"><i></i><div><b>10,000 steps</b><span class="src"><em>Apple Watch</em><em>Apple Health</em></span></div></button></li>
-        <li class="rv"><button type="button" role="checkbox" aria-checked="true"><i></i><div><b>Screen time under 5 hours</b><span class="src"><em>iPhone Screen Time</em></span></div></button></li>
-        <li class="rv"><button type="button" role="checkbox" aria-checked="false"><i></i><div><b>Daily reflection</b><span class="src"><em>In VLT</em><em>Evening · 5 min</em></span></div></button></li>
+        <li class="rv"><button type="button" role="checkbox" aria-checked="true"><i></i><div><b>Train 45 min</b><span class="src"><em>Body</em><em>Apple Health</em><em class="g">+12m</em></span></div></button></li>
+        <li class="rv"><button type="button" role="checkbox" aria-checked="true"><i></i><div><b>Read 20 min</b><span class="src"><em>Mind</em><em>In VLT</em><em class="g">+12m</em></span></div></button></li>
+        <li class="rv"><button type="button" role="checkbox" aria-checked="true"><i></i><div><b>10k steps</b><span class="src"><em>Body</em><em>Apple Watch</em><em class="g">+12m</em></span></div></button></li>
+        <li class="rv"><button type="button" role="checkbox" aria-checked="false"><i></i><div><b>8 hrs sleep</b><span class="src"><em>Body</em><em>Apple Health</em><em class="g">+12m</em></span></div></button></li>
+        <li class="rv"><button type="button" role="checkbox" aria-checked="false"><i></i><div><b>No phone first hour</b><span class="src"><em>Phone</em><em>Screen Time</em><em class="g">+12m</em></span></div></button></li>
       </ul>
+      <div class="cats rv"><span><b>Body</b> Train · Run 5 km · 10k steps · Stretch · Sleep</span><span><b>Mind</b> Read · Journal · Meditate · Learn</span><span><b>Phone</b> No phone first hour · Under 3h · Not in bed</span><span><b>Life</b> Water · Eat clean · Cold shower · Call family · Make your bed</span></div>
     </div>
     <div class="score" data-z aria-live="polite">
-      <div class="ringwrap"><svg viewBox="0 0 200 200" class="ring" aria-hidden="true"><circle cx="100" cy="100" r="86" class="trk"/><circle cx="100" cy="100" r="86" class="bar" id="bar"/></svg>
+      <div class="ringwrap"><svg viewBox="0 0 200 200" class="ring" aria-hidden="true"><defs><filter id="rgl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><circle cx="100" cy="100" r="86" class="sg" data-k="0" stroke-dasharray="86.1 540.4" stroke-dashoffset="-11.0"/><circle cx="100" cy="100" r="86" class="sg" data-k="1" stroke-dasharray="86.1 540.4" stroke-dashoffset="-119.1"/><circle cx="100" cy="100" r="86" class="sg" data-k="2" stroke-dasharray="86.1 540.4" stroke-dashoffset="-227.1"/><circle cx="100" cy="100" r="86" class="sg" data-k="3" stroke-dasharray="86.1 540.4" stroke-dashoffset="-335.2"/><circle cx="100" cy="100" r="86" class="sg" data-k="4" stroke-dasharray="86.1 540.4" stroke-dashoffset="-443.3"/><circle id="bar" r="0" cx="100" cy="100" style="display:none"/></svg>
       <div class="sc-mid"><b id="scN">3/5</b><span class="lab">daily standards</span></div></div>
       <p class="sc-msg" id="scMsg">Two to go. Finish strong.</p>
       <div class="sc-rows">
         <div><span class="lab">Streak</span><b id="streak">12 days</b></div>
-        <div><span class="lab">Screen time</span><b>1h 47m left</b></div>
+        <div><span class="lab">Screen time</span><b>3h <span class="g">+36m</span></b></div>
       </div>
     </div>
   </div>
@@ -387,17 +432,19 @@ footer .logo{height:18px}
     </div>
     <div class="scrolly">
       <div class="steps">
-        <article class="step on" data-i="0"><span class="lab">i / lock screen</span><h3>Five boxes. One glance.</h3><p>Your standards and today's score sit right under the clock. No unlocking, no app to open.</p></article>
-        <article class="step" data-i="1"><span class="lab">ii / the app</span><h3>Know what's left.</h3><p>Screen time left, your streak, steps and every standard, synced from the apps you already use. One look and you know where the day stands.</p></article>
-        <article class="step" data-i="2"><span class="lab">iii / home screen</span><h3>Every day, mapped.</h3><p>Home screen widgets track your standards, steps toward 10K, and light up every day you owned it.</p></article>
+        <article class="step on" data-i="0"><span class="lab">i / lock screen</span><h3>Your widgets, right under the clock.</h3><p>Your standards ring and a live countdown of the time left on your locked apps, the second you pick up your phone. No unlocking.</p></article>
+        <article class="step" data-i="1"><span class="lab">ii / the app</span><h3>Know what's left.</h3><p>Your ring, screen time with what you earned, and your five standards. Check one off and the minutes land.</p></article>
+        <article class="step" data-i="2"><span class="lab">iii / home screen</span><h3>Tap it off the home screen.</h3><p>Widgets for your ring, your screen time and your list. Check off a standard without opening the app.</p></article>
+        <article class="step" data-i="3"><span class="lab">iv / stats</span><h3>Watch the month turn green.</h3><p>Average screen time, your 5/5 days, and a calendar that fills in darker green the more you got done.</p></article>
       </div>
       <div class="stage">
-        <div class="phone shots" data-z>
-          <img class="on" src="img/phone-lock2.jpg" alt="Lock screen with VLT widgets showing 3 of 5 standards, a 12 day streak and screen time left">
-          <img src="img/phone-app2.jpg" alt="VLT app showing 3 of 5 standards, a 12 day streak, steps and 1 hour 47 minutes of screen time left" loading="lazy">
-          <img src="img/phone-home2.jpg" alt="Home screen with VLT standards, steps and calendar widgets" loading="lazy">
-        </div>
-        <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+        <div class="phone shots dev" data-z><i class="sb1"></i><i class="sb2"></i><i class="sb3"></i><i class="sb4"></i><div class="scr"><div class="island"></div><div class="sbar"><span>9:41</span><span class="sb-r"><svg viewBox="0 0 18 12" width="17" height="11" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg><svg viewBox="0 0 16 12" width="15" height="11" aria-hidden="true"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.5 6.9a6.4 6.4 0 0 1 9 0l-1.5 1.5a4.3 4.3 0 0 0-6 0zM1.2 4.6a9.6 9.6 0 0 1 13.6 0l-1.5 1.5a7.5 7.5 0 0 0-10.6 0z" fill="currentColor"/></svg><svg viewBox="0 0 27 12" width="25" height="11" aria-hidden="true"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="17" height="8" rx="2" fill="currentColor"/><rect x="24.5" y="4" width="1.8" height="4" rx=".9" fill="currentColor" opacity=".45"/></svg></span></div>
+          <img class="on" src="img/r2/lock-w.jpg" alt="Lock screen with VLT live countdown, ring mark and time left gauge">
+          <img src="img/r2/today.jpg" alt="VLT Today screen with 3 of 5 standards and 3 hours plus 36 minutes" loading="lazy">
+          <img src="img/r2/home-w.jpg" alt="Home screen with VLT ring, screen time and standards widgets" loading="lazy">
+          <img src="img/r2/stats.jpg" alt="VLT stats with average screen time, 5 out of 5 days and a green calendar" loading="lazy">
+        </div></div>
+        <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
       </div>
     </div>
     <div class="compat">
@@ -417,11 +464,11 @@ footer .logo{height:18px}
     <div>
       <p class="lab rv" style="margin:0 0 18px">when your time's up</p>
       <h2 class="rv">Hit your limit.<br><span style="color:var(--mute);font-style:italic">The feed goes dark.</span></h2>
-      <p class="lede rv">Pick the apps. Set your daily limit. The second you hit it, every app you chose locks until tomorrow. All your social media, gone. Want time back? Earn it by hitting your standards.</p>
+      <p class="lede rv">Pick the apps. Set your daily limit. The second you hit it, every app you chose locks until tomorrow. Want time back? Earn it by hitting your standards. A notification lands every time you do.</p>
       <ol class="how">
         <li class="rv"><span>01</span><div><b>Choose your apps</b><em>Instagram, TikTok, YouTube, whatever pulls you in. You pick.</em></div></li>
         <li class="rv"><span>02</span><div><b>Set your limit</b><em>One daily screen time budget, counted live.</em></div></li>
-        <li class="rv"><span>03</span><div><b>Earn it back</b><em>Hit 2 more standards, unlock 15 minutes.</em></div></li>
+        <li class="rv"><span>03</span><div><b>Earn it back</b><em>Every standard you hit = <span class="g">+12 min</span>. All five = <span class="g">+60 min</span>. Resets at midnight.</em></div></li>
       </ol>
     </div>
     <div class="devwrap duo2" data-z>
@@ -444,14 +491,15 @@ footer .logo{height:18px}
       </figure>
       <figure class="pf">
         <div class="box"><div class="scaler"><div class="iphone"><i class="btn-a"></i><i class="btn-b"></i><i class="btn-c"></i><i class="btn-d"></i><div class="glass"><div class="island"></div><div class="sbar"><span>9:41</span><span class="sb-r"><svg viewBox="0 0 18 12" width="17" height="11" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg><svg viewBox="0 0 16 12" width="15" height="11" aria-hidden="true"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.5 6.9a6.4 6.4 0 0 1 9 0l-1.5 1.5a4.3 4.3 0 0 0-6 0zM1.2 4.6a9.6 9.6 0 0 1 13.6 0l-1.5 1.5a7.5 7.5 0 0 0-10.6 0z" fill="currentColor"/></svg><svg viewBox="0 0 27 12" width="25" height="11" aria-hidden="true"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="17" height="8" rx="2" fill="currentColor"/><rect x="24.5" y="4" width="1.8" height="4" rx=".9" fill="currentColor" opacity=".45"/></svg></span></div>
-          <div class="one"><div class="page inapp">
-              <div class="ia-top"><svg class="logo lm" viewBox="26.0 23.2 414.2 120.8" role="img" aria-label="VLT"><g fill="currentColor"><g ><polygon points="280.25,142.25 315.00,142.25 374.25,47.50 424.00,47.25 439.25,24.50 303.75,24.50 283.75,43.75 280.75,47.25 338.00,47.25 338.75,47.75 338.75,48.75 299.25,112.00 280.25,141.25"/><polygon points="285.00,118.25 191.50,118.00 191.00,117.50 191.25,116.25 228.75,58.25 249.75,24.50 169.50,24.25 166.50,26.00 89.25,86.25 67.50,102.50 50.25,124.25 50.75,122.25 57.50,113.00 61.25,105.75 66.00,98.50 66.50,96.75 60.25,25.50 59.25,24.50 27.00,24.75 35.25,141.50 36.00,142.75 68.00,142.50 140.50,82.75 212.25,25.50 213.50,26.00 165.50,101.50 159.00,112.50 140.25,141.50 140.25,142.25 259.25,142.50"/></g><polygon points="65.09,92.48 71.41,96.52 41.00,137.25" fill="var(--bg)"/><polygon points="343.00,121.62 364.38,121.62 351.12,143.00 329.75,143.00" /></g></svg><span class="lab2">Focus</span></div>
-              <h4>App Lock</h4>
-              <p class="ia-sub">Locks when you hit your daily limit.</p>
-              <div class="ia-card"><span class="lab2">Daily limit</span><div class="ia-seg"><span>3h</span><span>4h</span><span class="on">5h</span><span>6h</span></div></div>
-              <span class="lab2" style="display:block;margin:16px 4px 8px">Apps to lock</span>
+          <div class="one"><div class="page inapp r2">
+              <div class="r2-wv"></div>
+              <div class="ia-top"><h4>Lock</h4><i class="tg on big"></i></div>
+              <div class="ia-card"><span class="lab2">Daily limit</span><div class="ia-seg five"><span>1h</span><span>2h</span><span>3h</span><span>4h</span><span class="on">5h</span></div>
+                <div class="ia-use"><div><span>Used</span><b>4h 57m</b></div><div><span>Earned</span><b class="g">+36m</b></div><div><span>Left</span><b>0:03</b></div></div></div>
+              <span class="lab2" style="display:block;margin:14px 4px 8px">Apps to lock</span>
               <div class="ia-list" id="ialist"></div>
-              <div class="ia-card ia-earn"><div><b>Earn time back</b><span>2 standards = 15 min</span></div><i class="tg on"></i></div>
+              <div class="ia-card ia-earn"><div><b>Earn it back</b><span><span class="g">+12 min</span> per standard · <span class="g">+60</span> for all 5</span></div></div>
+              <div class="ia-tabs"><span>Today</span><span class="on">Lock</span><span>Stats</span><span>You</span></div>
             </div><div class="homebar"></div></div></div></div></div>
         </div><figcaption><span class="lab">02</span>Pick what locks</figcaption>
       </figure>
@@ -472,13 +520,13 @@ footer .logo{height:18px}
   <div class="wrap">
     <h2 class="rv">The code.</h2>
     <ol class="rules">
-      <li class="rv"><span>00.1</span><div><strong>Show up early.</strong><em>The streets are quiet before the world wakes up. That's the point.</em></div></li>
+      <li class="rv"><span>00.1</span><div><strong>Show up early.</strong><em>The world is quiet before it wakes up. That's the point.</em></div></li>
       <li class="rv"><span>00.2</span><div><strong>No audience needed.</strong><em>Discipline counts most when nobody's posting it.</em></div></li>
-      <li class="rv"><span>00.3</span><div><strong>Phone down, pace up.</strong><em>Log the run, then put it away.</em></div></li>
-      <li class="rv"><span>00.4</span><div><strong>Nobody runs alone.</strong><em>The crew waits at the turnaround.</em></div></li>
-      <li class="rv"><span>00.5</span><div><strong>Rest is training.</strong><em>Recover like it's part of the plan, because it is.</em></div></li>
+      <li class="rv"><span>00.3</span><div><strong>Phone down, eyes up.</strong><em>Check it off, then put it away.</em></div></li>
+      <li class="rv"><span>00.4</span><div><strong>Nobody does it alone.</strong><em>Your crew keeps you honest.</em></div></li>
+      <li class="rv"><span>00.5</span><div><strong>Rest is part of it.</strong><em>Recover like it's part of the plan, because it is.</em></div></li>
     </ol>
-    <p class="close-line rv">Carry it past the finish.</p>
+    <p class="close-line rv">Carry it into tomorrow.</p>
   </div>
 </section>
 <div class="ticker" aria-hidden="true"><div id="tick"></div></div>
