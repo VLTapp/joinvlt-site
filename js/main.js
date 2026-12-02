@@ -50,7 +50,7 @@ document.querySelectorAll('img[data-opt]').forEach(i=>{if(i.complete&&!i.natural
   if(!reduce){addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);frame()}else{addEventListener('scroll',railUpd,{passive:true})}
   const btns=[...document.querySelectorAll('#std button')],bar=document.getElementById('bar'),scN=document.getElementById('scN'),scMsg=document.getElementById('scMsg'),score=document.querySelector('.score'),stk=document.getElementById('streak');
   const MSG=['Day just started. Get moving.','One down. Keep going.','Two in. Stay locked.','Two to go. Finish strong.','One left. Close it out.','Day owned. Go live.'];
-  const upd=()=>{const n=btns.filter(b=>b.getAttribute('aria-checked')==='true').length;bar.style.strokeDashoffset=540.4*(1-n/5);scN.textContent=n+'/5';scMsg.textContent=MSG[n];score.classList.toggle('done',n===5);stk.textContent=(n===5?13:12)+' days'};
+  const upd=()=>{const n=btns.filter(b=>b.getAttribute('aria-checked')==='true').length;document.querySelectorAll('.ring .sg').forEach((g,k)=>g.classList.toggle('on',k<n));scN.textContent=n+'/5';scMsg.textContent=MSG[n];score.classList.toggle('done',n===5);stk.textContent=(n===5?13:12)+' days'};
   btns.forEach(b=>b.addEventListener('click',()=>{b.setAttribute('aria-checked',b.getAttribute('aria-checked')==='true'?'false':'true');upd()}));upd();
 
   {const APPS=[['Instagram','Ig'],['TikTok','Tt'],['X','X'],['Snapchat','Sc'],['YouTube','Yt'],['Facebook','Fb'],['Reddit','Rd'],['Netflix','Nf'],['Maps','Mp'],['Camera','Cm'],['Clock','Ck'],['Health','He']];
