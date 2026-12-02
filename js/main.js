@@ -1,3 +1,7 @@
+// Always open at the top so the hero intro plays.
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+(()=>{const top=()=>{if(location.hash)history.replaceState(null,'',location.pathname+location.search);window.scrollTo({top:0,left:0,behavior:'instant'})};
+top();addEventListener('DOMContentLoaded',top);addEventListener('load',top);addEventListener('pageshow',e=>{if(e.persisted)top()})})();
 'use strict';
 (()=>{const kill=i=>{if(i&&i.tagName==='IMG'&&i.hasAttribute('data-opt'))i.remove()};
 document.addEventListener('error',e=>kill(e.target),true);
