@@ -37,17 +37,18 @@ document.querySelectorAll('img[data-opt]').forEach(i=>{if(i.complete&&!i.natural
   const hp=document.querySelector('.hphone'),hbg=document.querySelector('.hero .bg');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const steps=[...document.querySelectorAll('.step')],shots=[...document.querySelectorAll('.shots img')],dots=[...document.querySelectorAll('.dots i')];let curStep=0;
-  const zs=[...document.querySelectorAll('[data-z]')];
+  const lite=matchMedia('(max-width: 900px), (pointer: coarse)').matches;
+const zs=lite?[]:[...document.querySelectorAll('[data-z]')];
   let ticking=false;
   const frame=()=>{ticking=false;const y=scrollY,vh=innerHeight;
-    if(y<vh*1.3){hp.style.setProperty('--py',(-y*0.12).toFixed(1)+'px');hbg.style.transform='translate3d(0,'+(y*0.25).toFixed(1)+'px,0)'}
+    if(!lite&&y<vh*1.3){hp.style.setProperty('--py',(-y*0.12).toFixed(1)+'px');hbg.style.transform='translate3d(0,'+(y*0.25).toFixed(1)+'px,0)'}
     for(const el of zs){const r=el.getBoundingClientRect();if(r.bottom<-200||r.top>vh+200)continue;
       let p=(vh-r.top)/(vh*0.85);p=p<0?0:p>1?1:p;const e=1-Math.pow(1-p,3);
       el.style.transform='translate3d(0,'+((1-e)*140).toFixed(1)+'px,0) scale('+(0.78+0.22*e).toFixed(4)+')';
       el.style.opacity=el.tagName==='H2'?1:(0.35+0.65*e).toFixed(3)}
     let best=0,bd=1e9;const mid=vh*0.5;
     steps.forEach((s,k)=>{const r=s.getBoundingClientRect();const c=r.top+r.height/2;const d=Math.abs(c-mid);if(d<bd){bd=d;best=k}
-      let o=1-Math.max(0,d-vh*0.18)/(vh*0.42);s.style.opacity=(o<0.28?0.28:o>1?1:o).toFixed(3)});
+      if(!lite){let o=1-Math.max(0,d-vh*0.18)/(vh*0.42);s.style.opacity=(o<0.28?0.28:o>1?1:o).toFixed(3)}});
     if(best!==curStep){curStep=best;shots.forEach((s,k)=>s.classList.toggle('on',k===best));dots.forEach((s,k)=>s.classList.toggle('on',k===best))}
     railUpd()};
   const onScroll=()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}};
