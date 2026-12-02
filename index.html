@@ -374,6 +374,22 @@ body::after{display:none!important}
 .ogrid .std{order:5;width:100%;margin-left:0;margin-right:0}.ogrid .cats{order:6;width:100%}
 nav[aria-label="Main"]{background:#0a0a09!important}
 }
+
+.mdev{display:none}
+.pw-n{flex-wrap:nowrap!important;white-space:nowrap;overflow:hidden}.pw-n span{overflow:hidden;text-overflow:ellipsis}
+.pw{min-height:0}
+@media (max-width:900px){
+.scrolly{display:block!important}.stage{display:none!important}
+.step{min-height:0!important;padding:26px 0 34px!important;justify-content:flex-start!important}
+.mdev{display:block;width:min(280px,74vw);margin:20px auto 0;padding:2.6%;border-radius:15% / 7.2%;background:#050505;box-shadow:0 0 0 1.5px #4a4a47,0 0 0 3px #161615,0 30px 60px rgba(0,0,0,.55)}
+.mdev img{display:block;width:100%;border-radius:12.5% / 5.9%}
+.appb{height:54px!important;padding:0 18px 0 8px!important;gap:10px!important}
+.appi{width:36px!important;height:36px!important;border-radius:9px!important}
+.appt small{font-size:9px!important}
+.appt b{font-size:18px!important;margin-top:2px!important}
+.htext .row{gap:10px;flex-wrap:wrap}
+.htext .row .btn.ghost{height:54px!important}
+}
 </style>
 </head>
 <body>
@@ -409,7 +425,7 @@ nav[aria-label="Main"]{background:#0a0a09!important}
       <div class="hmeta lab"><span><span class="dot"></span>signal · live</span><span id="clock">00:00:00 EST</span><span>edition · 001</span></div>
       <h1>Own your day.</h1>
       <p class="lab" style="margin:0;color:var(--ink)">Less screen. More life.</p>
-      <p>VLT turns your day into five standards and locks the apps that eat your time. Every standard you hit earns <b class="g">+12 min</b> back. All five earn the full <b class="g">hour</b>.</p>
+      <p>VLT turns your day into five standards and locks the apps that eat your time. Every standard you hit earns <b class="g">+20 min</b> back. All five earn <b class="g">+100 min</b>.</p>
       <div class="row">
         <a class="btn store appb" href="#join" aria-label="VLT is coming soon to the App Store"><img class="appi" src="img/app-icon.png" alt="VLT app icon" width="44" height="44"><span class="appt"><small><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M16.4 12.7c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9c-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.5 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>Coming soon to the</small><b>App Store</b></span></a>
         <a class="btn ghost" href="#join" style="height:64px">Join VLT</a>
@@ -425,13 +441,13 @@ nav[aria-label="Main"]{background:#0a0a09!important}
     <div>
       <h2 class="rv">Five standards.<br>Every day. <span class="rot" id="rot">No excuses.</span></h2>
       <p class="lede rv">Your day isn't measured in likes. It's measured in what you actually did. Five daily standards, one score, and a streak worth protecting.</p>
-      <p class="lab rv" style="margin:0 0 6px;color:var(--ink)">Tap to check them off · pick 5 from 17+ or write your own</p>
+      <p class="lab rv" style="margin:0 0 6px;color:var(--ink)">Tap to check them off · pick 5 from 100+ or write your own</p>
       <ul class="std" id="std">
-        <li class="rv"><button type="button" role="checkbox" aria-checked="true"><i></i><div><b>Train 45 min</b><span class="src"><em>Body</em><em>Apple Health</em><em class="g">+12m</em></span></div></button></li>
-        <li class="rv"><button type="button" role="checkbox" aria-checked="true"><i></i><div><b>Read 20 min</b><span class="src"><em>Mind</em><em>In VLT</em><em class="g">+12m</em></span></div></button></li>
-        <li class="rv"><button type="button" role="checkbox" aria-checked="true"><i></i><div><b>10k steps</b><span class="src"><em>Body</em><em>Apple Watch</em><em class="g">+12m</em></span></div></button></li>
-        <li class="rv"><button type="button" role="checkbox" aria-checked="false"><i></i><div><b>8 hrs sleep</b><span class="src"><em>Body</em><em>Apple Health</em><em class="g">+12m</em></span></div></button></li>
-        <li class="rv"><button type="button" role="checkbox" aria-checked="false"><i></i><div><b>No phone first hour</b><span class="src"><em>Phone</em><em>Screen Time</em><em class="g">+12m</em></span></div></button></li>
+        <li class="rv"><button type="button" role="checkbox" aria-checked="true"><i></i><div><b>Train 45 min</b><span class="src"><em>Body</em><em>Apple Health</em><em class="g">+20m</em></span></div></button></li>
+        <li class="rv"><button type="button" role="checkbox" aria-checked="true"><i></i><div><b>Read 20 min</b><span class="src"><em>Mind</em><em>In VLT</em><em class="g">+20m</em></span></div></button></li>
+        <li class="rv"><button type="button" role="checkbox" aria-checked="true"><i></i><div><b>10k steps</b><span class="src"><em>Body</em><em>Apple Watch</em><em class="g">+20m</em></span></div></button></li>
+        <li class="rv"><button type="button" role="checkbox" aria-checked="false"><i></i><div><b>8 hrs sleep</b><span class="src"><em>Body</em><em>Apple Health</em><em class="g">+20m</em></span></div></button></li>
+        <li class="rv"><button type="button" role="checkbox" aria-checked="false"><i></i><div><b>No phone first hour</b><span class="src"><em>Phone</em><em>Screen Time</em><em class="g">+20m</em></span></div></button></li>
       </ul>
       <div class="cats rv"><span><b>Body</b> Train · Run 5 km · 10k steps · Stretch · Sleep</span><span><b>Mind</b> Read · Journal · Meditate · Learn</span><span><b>Phone</b> No phone first hour · Under 3h · Not in bed</span><span><b>Life</b> Water · Eat clean · Cold shower · Call family · Make your bed</span></div>
     </div>
@@ -441,7 +457,7 @@ nav[aria-label="Main"]{background:#0a0a09!important}
       <p class="sc-msg" id="scMsg">Two to go. Finish strong.</p>
       <div class="sc-rows">
         <div><span class="lab">Streak</span><b id="streak">12 days</b></div>
-        <div><span class="lab">Screen time</span><b>3h <span class="g">+36m</span></b></div>
+        <div><span class="lab">Screen time</span><b>5h <span class="g" id="scEarn">+1h</span></b></div>
       </div>
     </div>
   </div>
@@ -457,10 +473,10 @@ nav[aria-label="Main"]{background:#0a0a09!important}
     </div>
     <div class="scrolly">
       <div class="steps">
-        <article class="step on" data-i="0"><span class="lab">i / lock screen</span><h3>Your widgets, right under the clock.</h3><p>Your standards ring and a live countdown of the time left on your locked apps, the second you pick up your phone. No unlocking.</p></article>
-        <article class="step" data-i="1"><span class="lab">ii / the app</span><h3>Know what's left.</h3><p>Your ring, screen time with what you earned, and your five standards. Check one off and the minutes land.</p></article>
-        <article class="step" data-i="2"><span class="lab">iii / home screen</span><h3>Tap it off the home screen.</h3><p>Widgets for your ring, your screen time and your list. Check off a standard without opening the app.</p></article>
-        <article class="step" data-i="3"><span class="lab">iv / stats</span><h3>Watch the month turn green.</h3><p>Average screen time, your 5/5 days, and a calendar that fills in darker green the more you got done.</p></article>
+        <article class="step on" data-i="0"><span class="lab">i / lock screen</span><h3>Your widgets, right under the clock.</h3><p>Your standards ring and a live countdown of the time left on your locked apps, the second you pick up your phone. No unlocking.</p><div class="mdev"><img src="img/r2/lock-w.jpg" alt="" loading="lazy"></div></article>
+        <article class="step" data-i="1"><span class="lab">ii / the app</span><h3>Know what's left.</h3><p>Your ring, screen time with what you earned, and your five standards. Check one off and the minutes land.</p><div class="mdev"><img src="img/r2/today.jpg" alt="" loading="lazy"></div></article>
+        <article class="step" data-i="2"><span class="lab">iii / home screen</span><h3>Tap it off the home screen.</h3><p>Widgets for your ring, your screen time and your list. Check off a standard without opening the app.</p><div class="mdev"><img src="img/r2/home-w.jpg" alt="" loading="lazy"></div></article>
+        <article class="step" data-i="3"><span class="lab">iv / stats</span><h3>Watch the month turn green.</h3><p>Average screen time, your 5/5 days, and a calendar that fills in darker green the more you got done.</p><div class="mdev"><img src="img/r2/stats.jpg" alt="" loading="lazy"></div></article>
       </div>
       <div class="stage">
         <div class="phone shots dev" data-z><i class="sb1"></i><i class="sb2"></i><i class="sb3"></i><i class="sb4"></i><div class="scr"><div class="island"></div><div class="sbar"><span>9:41</span><span class="sb-r"><svg viewBox="0 0 18 12" width="17" height="11" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg><svg viewBox="0 0 16 12" width="15" height="11" aria-hidden="true"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.5 6.9a6.4 6.4 0 0 1 9 0l-1.5 1.5a4.3 4.3 0 0 0-6 0zM1.2 4.6a9.6 9.6 0 0 1 13.6 0l-1.5 1.5a7.5 7.5 0 0 0-10.6 0z" fill="currentColor"/></svg><svg viewBox="0 0 27 12" width="25" height="11" aria-hidden="true"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="17" height="8" rx="2" fill="currentColor"/><rect x="24.5" y="4" width="1.8" height="4" rx=".9" fill="currentColor" opacity=".45"/></svg></span></div>
@@ -493,7 +509,7 @@ nav[aria-label="Main"]{background:#0a0a09!important}
       <ol class="how">
         <li class="rv"><span>01</span><div><b>Choose your apps</b><em>Instagram, TikTok, YouTube, whatever pulls you in. You pick.</em></div></li>
         <li class="rv"><span>02</span><div><b>Set your limit</b><em>One daily screen time budget, counted live.</em></div></li>
-        <li class="rv"><span>03</span><div><b>Earn it back</b><em>Every standard you hit = <span class="g">+12 min</span>. All five = <span class="g">+60 min</span>. Resets at midnight.</em></div></li>
+        <li class="rv"><span>03</span><div><b>Earn it back</b><em>Every standard you hit = <span class="g">+20 min</span>. All five = <span class="g">+100 min</span>. Resets at midnight.</em></div></li>
       </ol>
     </div>
     <div class="devwrap duo2" data-z>
@@ -520,10 +536,10 @@ nav[aria-label="Main"]{background:#0a0a09!important}
               <div class="r2-wv"></div>
               <div class="ia-top"><h4>Lock</h4><i class="tg on big"></i></div>
               <div class="ia-card"><span class="lab2">Daily limit</span><div class="ia-seg five"><span>1h</span><span>2h</span><span>3h</span><span>4h</span><span class="on">5h</span></div>
-                <div class="ia-use"><div><span>Used</span><b>4h 57m</b></div><div><span>Earned</span><b class="g">+36m</b></div><div><span>Left</span><b>0:03</b></div></div></div>
+                <div class="ia-use"><div><span>Used</span><b>4h 57m</b></div><div><span>Earned</span><b class="g">+1h</b></div><div><span>Left</span><b>0:03</b></div></div></div>
               <span class="lab2" style="display:block;margin:14px 4px 8px">Apps to lock</span>
               <div class="ia-list" id="ialist"></div>
-              <div class="ia-card ia-earn"><div><b>Earn it back</b><span><span class="g">+12 min</span> per standard · <span class="g">+60</span> for all 5</span></div></div>
+              <div class="ia-card ia-earn"><div><b>Earn it back</b><span><span class="g">+20 min</span> per standard · <span class="g">+100</span> for all 5</span></div></div>
               <div class="ia-tabs"><span>Today</span><span class="on">Lock</span><span>Stats</span><span>You</span></div>
             </div><div class="homebar"></div></div></div></div></div>
         </div><figcaption><span class="lab">02</span>Pick what locks</figcaption>
@@ -586,6 +602,6 @@ nav[aria-label="Main"]{background:#0a0a09!important}
   </div>
 </footer>
 
-<script src="js/main.js?v=r2-3"></script>
+<script src="js/main.js?v=r2-4"></script>
 </body>
 </html>
