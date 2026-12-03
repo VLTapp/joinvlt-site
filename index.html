@@ -391,6 +391,15 @@ nav[aria-label="Main"]{background:#0a0a09!important}
 .htext .row .btn.ghost{height:54px!important}
 }
 .rot{display:block!important;white-space:nowrap;min-height:1.05em}
+
+/* v3 look (Dec 3 2026): glass + dark aurora, glossy ring */
+.score{background:radial-gradient(70% 45% at 12% 0%,rgba(70,95,150,.38),transparent 70%),radial-gradient(60% 40% at 100% 55%,rgba(110,80,150,.24),transparent 70%),radial-gradient(70% 40% at 40% 100%,rgba(60,130,90,.2),transparent 70%),#0a0b0f!important;border:1px solid rgba(255,255,255,.13)!important}
+.ring .sg.on,.score.done .ring .sg.on{stroke:url(#vg)!important;filter:drop-shadow(0 0 6px rgba(200,255,215,.35))!important}
+.wall{background:radial-gradient(70% 35% at 10% 0%,rgba(70,95,150,.55),transparent 70%),radial-gradient(60% 30% at 100% 35%,rgba(110,80,150,.35),transparent 70%),radial-gradient(70% 30% at 40% 100%,rgba(60,130,90,.28),transparent 70%),#07080b!important}
+.pw{background:rgba(255,255,255,.08)!important;border:.5px solid rgba(255,255,255,.16)!important;border-radius:20px!important}
+.pw .pbar i{background:rgba(255,255,255,.85)}
+.page.v3img{padding:0!important;background:#07080b}
+.page.v3img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
 </style>
 </head>
 <body>
@@ -432,7 +441,7 @@ nav[aria-label="Main"]{background:#0a0a09!important}
         <a class="btn ghost" href="#join" style="height:64px">Join VLT</a>
       </div>
     </div>
-    <div class="phone hphone dev"><i class="sb1"></i><i class="sb2"></i><i class="sb3"></i><i class="sb4"></i><div class="scr"><div class="island"></div><div class="sbar"><span>9:41</span><span class="sb-r"><svg viewBox="0 0 18 12" width="17" height="11" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg><svg viewBox="0 0 16 12" width="15" height="11" aria-hidden="true"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.5 6.9a6.4 6.4 0 0 1 9 0l-1.5 1.5a4.3 4.3 0 0 0-6 0zM1.2 4.6a9.6 9.6 0 0 1 13.6 0l-1.5 1.5a7.5 7.5 0 0 0-10.6 0z" fill="currentColor"/></svg><svg viewBox="0 0 27 12" width="25" height="11" aria-hidden="true"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="17" height="8" rx="2" fill="currentColor"/><rect x="24.5" y="4" width="1.8" height="4" rx=".9" fill="currentColor" opacity=".45"/></svg></span></div><img src="img/r2/hero.jpg" alt="VLT app Today screen: 3 of 5 standards, 36 minutes earned, 1 hour 48 minutes of screen time left"></div></div>
+    <div class="phone hphone dev"><i class="sb1"></i><i class="sb2"></i><i class="sb3"></i><i class="sb4"></i><div class="scr"><div class="island"></div><div class="sbar"><span>9:41</span><span class="sb-r"><svg viewBox="0 0 18 12" width="17" height="11" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg><svg viewBox="0 0 16 12" width="15" height="11" aria-hidden="true"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.5 6.9a6.4 6.4 0 0 1 9 0l-1.5 1.5a4.3 4.3 0 0 0-6 0zM1.2 4.6a9.6 9.6 0 0 1 13.6 0l-1.5 1.5a7.5 7.5 0 0 0-10.6 0z" fill="currentColor"/></svg><svg viewBox="0 0 27 12" width="25" height="11" aria-hidden="true"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="17" height="8" rx="2" fill="currentColor"/><rect x="24.5" y="4" width="1.8" height="4" rx=".9" fill="currentColor" opacity=".45"/></svg></span></div><img src="img/r2/hero.jpg?v=3" alt="VLT app Today screen: 3 of 5 standards, 36 minutes earned, 1 hour 48 minutes of screen time left"></div></div>
   </div>
 </section>
 
@@ -453,7 +462,7 @@ nav[aria-label="Main"]{background:#0a0a09!important}
       <div class="cats rv"><span><b>Body</b> Train · Run 5 km · 10k steps · Stretch · Sleep</span><span><b>Mind</b> Read · Journal · Meditate · Learn</span><span><b>Phone</b> No phone first hour · Under 3h · Not in bed</span><span><b>Life</b> Water · Eat clean · Cold shower · Call family · Make your bed</span></div>
     </div>
     <div class="score" data-z aria-live="polite">
-      <div class="ringwrap"><svg viewBox="0 0 200 200" class="ring" aria-hidden="true"><defs><filter id="rgl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><circle cx="100" cy="100" r="86" class="sg" data-k="0" stroke-dasharray="86.1 540.4" stroke-dashoffset="-11.0"/><circle cx="100" cy="100" r="86" class="sg" data-k="1" stroke-dasharray="86.1 540.4" stroke-dashoffset="-119.1"/><circle cx="100" cy="100" r="86" class="sg" data-k="2" stroke-dasharray="86.1 540.4" stroke-dashoffset="-227.1"/><circle cx="100" cy="100" r="86" class="sg" data-k="3" stroke-dasharray="86.1 540.4" stroke-dashoffset="-335.2"/><circle cx="100" cy="100" r="86" class="sg" data-k="4" stroke-dasharray="86.1 540.4" stroke-dashoffset="-443.3"/><circle id="bar" r="0" cx="100" cy="100" style="display:none"/></svg>
+      <div class="ringwrap"><svg viewBox="0 0 200 200" class="ring" aria-hidden="true"><defs><linearGradient id="vg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#BDEFC9"/></linearGradient><filter id="rgl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><circle cx="100" cy="100" r="86" class="sg" data-k="0" stroke-dasharray="86.1 540.4" stroke-dashoffset="-11.0"/><circle cx="100" cy="100" r="86" class="sg" data-k="1" stroke-dasharray="86.1 540.4" stroke-dashoffset="-119.1"/><circle cx="100" cy="100" r="86" class="sg" data-k="2" stroke-dasharray="86.1 540.4" stroke-dashoffset="-227.1"/><circle cx="100" cy="100" r="86" class="sg" data-k="3" stroke-dasharray="86.1 540.4" stroke-dashoffset="-335.2"/><circle cx="100" cy="100" r="86" class="sg" data-k="4" stroke-dasharray="86.1 540.4" stroke-dashoffset="-443.3"/><circle id="bar" r="0" cx="100" cy="100" style="display:none"/></svg>
       <div class="sc-mid"><b id="scN">3/5</b><span class="lab">daily standards</span></div></div>
       <p class="sc-msg" id="scMsg">Two to go. Finish strong.</p>
       <div class="sc-rows">
@@ -474,17 +483,17 @@ nav[aria-label="Main"]{background:#0a0a09!important}
     </div>
     <div class="scrolly">
       <div class="steps">
-        <article class="step on" data-i="0"><span class="lab">i / lock screen</span><h3>Your widgets, right under the clock.</h3><p>Your ring, the time left on your locked apps and how many you've done, the second you pick up your phone. Volt nudges you when the day starts slipping.</p><div class="mdev"><img src="img/r2/lock-w.jpg" alt="" loading="lazy"></div></article>
-        <article class="step" data-i="1"><span class="lab">ii / the app</span><h3>Know what's left.</h3><p>Your ring, what you earned and your five standards. Check one off and the minutes land. Then climb the 30-day path and level up.</p><div class="mdev"><img src="img/r2/today.jpg" alt="" loading="lazy"></div></article>
-        <article class="step" data-i="2"><span class="lab">iii / home screen</span><h3>Tap it off the home screen.</h3><p>Check off a standard right from the widget, see your time left, and keep Volt on your home screen.</p><div class="mdev"><img src="img/r2/home-w.jpg" alt="" loading="lazy"></div></article>
-        <article class="step" data-i="3"><span class="lab">iv / stats</span><h3>Watch your month fill in.</h3><p>Average screen time, your 5/5 days, and a calendar where every day gets its own ring.</p><div class="mdev"><img src="img/r2/stats.jpg" alt="" loading="lazy"></div></article>
+        <article class="step on" data-i="0"><span class="lab">i / lock screen</span><h3>Your widgets, right under the clock.</h3><p>Your ring, the time left on your locked apps and how many you've done, the second you pick up your phone. Volt nudges you when the day starts slipping.</p><div class="mdev"><img src="img/r2/lock-w.jpg?v=3" alt="" loading="lazy"></div></article>
+        <article class="step" data-i="1"><span class="lab">ii / the app</span><h3>Know what's left.</h3><p>Your ring, what you earned and your five standards. Check one off and the minutes land. Then climb the 30-day path and level up.</p><div class="mdev"><img src="img/r2/today.jpg?v=3" alt="" loading="lazy"></div></article>
+        <article class="step" data-i="2"><span class="lab">iii / home screen</span><h3>Tap it off the home screen.</h3><p>Check off a standard right from the widget, see your time left, and keep Volt on your home screen.</p><div class="mdev"><img src="img/r2/home-w.jpg?v=3" alt="" loading="lazy"></div></article>
+        <article class="step" data-i="3"><span class="lab">iv / stats</span><h3>Watch your month fill in.</h3><p>Average screen time, your 5/5 days, and a calendar where every day gets its own ring.</p><div class="mdev"><img src="img/r2/stats.jpg?v=3" alt="" loading="lazy"></div></article>
       </div>
       <div class="stage">
         <div class="phone shots dev" data-z><i class="sb1"></i><i class="sb2"></i><i class="sb3"></i><i class="sb4"></i><div class="scr"><div class="island"></div><div class="sbar"><span>9:41</span><span class="sb-r"><svg viewBox="0 0 18 12" width="17" height="11" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg><svg viewBox="0 0 16 12" width="15" height="11" aria-hidden="true"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.5 6.9a6.4 6.4 0 0 1 9 0l-1.5 1.5a4.3 4.3 0 0 0-6 0zM1.2 4.6a9.6 9.6 0 0 1 13.6 0l-1.5 1.5a7.5 7.5 0 0 0-10.6 0z" fill="currentColor"/></svg><svg viewBox="0 0 27 12" width="25" height="11" aria-hidden="true"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="17" height="8" rx="2" fill="currentColor"/><rect x="24.5" y="4" width="1.8" height="4" rx=".9" fill="currentColor" opacity=".45"/></svg></span></div>
-          <img class="on" src="img/r2/lock-w.jpg" alt="Lock screen with the VLT ring, time left and 3 of 5 done widgets">
-          <img src="img/r2/today.jpg" alt="VLT Today screen with the ring at 3 of 5 and plus 1 hour earned" loading="lazy">
-          <img src="img/r2/home-w.jpg" alt="Home screen with VLT check-off, ring and time left widgets" loading="lazy">
-          <img src="img/r2/stats.jpg" alt="VLT stats with average screen time, streak and a month calendar of rings" loading="lazy">
+          <img class="on" src="img/r2/lock-w.jpg?v=3" alt="Lock screen with the VLT ring, time left and 3 of 5 done widgets">
+          <img src="img/r2/today.jpg?v=3" alt="VLT Today screen with the ring at 3 of 5 and plus 1 hour earned" loading="lazy">
+          <img src="img/r2/home-w.jpg?v=3" alt="Home screen with VLT check-off, ring and time left widgets" loading="lazy">
+          <img src="img/r2/stats.jpg?v=3" alt="VLT stats with average screen time, streak and a month calendar of rings" loading="lazy">
         </div></div>
         <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
       </div>
@@ -533,15 +542,7 @@ nav[aria-label="Main"]{background:#0a0a09!important}
       </figure>
       <figure class="pf">
         <div class="box"><div class="scaler"><div class="iphone"><i class="btn-a"></i><i class="btn-b"></i><i class="btn-c"></i><i class="btn-d"></i><div class="glass"><div class="island"></div><div class="sbar"><span>9:41</span><span class="sb-r"><svg viewBox="0 0 18 12" width="17" height="11" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg><svg viewBox="0 0 16 12" width="15" height="11" aria-hidden="true"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.5 6.9a6.4 6.4 0 0 1 9 0l-1.5 1.5a4.3 4.3 0 0 0-6 0zM1.2 4.6a9.6 9.6 0 0 1 13.6 0l-1.5 1.5a7.5 7.5 0 0 0-10.6 0z" fill="currentColor"/></svg><svg viewBox="0 0 27 12" width="25" height="11" aria-hidden="true"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="17" height="8" rx="2" fill="currentColor"/><rect x="24.5" y="4" width="1.8" height="4" rx=".9" fill="currentColor" opacity=".45"/></svg></span></div>
-          <div class="one"><div class="page inapp r2">
-              <div class="r2-wv"></div>
-              <div class="ia-top"><h4>Lock</h4><i class="tg on big"></i></div>
-              <div class="ia-card"><span class="lab2">Daily limit</span><div class="ia-seg five"><span>1h</span><span>2h</span><span>3h</span><span>4h</span><span class="on">5h</span></div>
-                <div class="ia-use"><div><span>Used</span><b>4h 57m</b></div><div><span>Earned</span><b class="g">+1h</b></div><div><span>Left</span><b>0:03</b></div></div></div>
-              <span class="lab2" style="display:block;margin:14px 4px 8px">Apps to lock</span>
-              <div class="ia-list" id="ialist"></div>
-              <div class="ia-card ia-earn"><div><b>Earn it back</b><span><span class="g">+20 min</span> per standard · <span class="g">+100</span> for all 5</span></div></div>
-              <div class="ia-tabs"><span>Today</span><span class="on">Lock</span><span>Stats</span><span>You</span></div>
+          <div class="one"><div class="page inapp r2 v3img"><img src="img/r2/lock-app.jpg?v=3" alt="VLT Lock screen with a 5 hour limit, used, earned and left, and app toggles" loading="lazy"><div id="ialist" hidden></div>
             </div><div class="homebar"></div></div></div></div></div>
         </div><figcaption><span class="lab">02</span>Pick what locks</figcaption>
       </figure>
