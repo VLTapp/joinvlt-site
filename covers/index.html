@@ -1,0 +1,12 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>VLT Stories</title>
+<style>body{margin:0;background:#000;color:#fff;font-family:-apple-system,sans-serif;padding:16px}h1{font-size:22px;margin:4px 0 12px}
+button{width:100%;padding:18px;border:0;border-radius:14px;background:#8cdca0;color:#000;font-size:18px;font-weight:700;margin-bottom:8px}
+#s{color:#ccc;font-size:13px;margin:0 0 16px;white-space:pre-wrap}.g{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}figure{margin:0}img{width:100%;border-radius:8px;display:block}figcaption{font-size:11px;color:#888;margin-top:3px}</style></head>
+<body><h1>VLT Covers (5)</h1><button id="b">Save all 5 to Photos</button><div id="s">Loading pictures…</div><div class="g"><figure><img src="cover-zoom-1-today.jpg"><figcaption>cover-zoom-1-today</figcaption></figure><figure><img src="cover-zoom-2-lock.jpg"><figcaption>cover-zoom-2-lock</figcaption></figure><figure><img src="cover-zoom-3-climb.jpg"><figcaption>cover-zoom-3-climb</figcaption></figure><figure><img src="cover-zoom-4-tiers.jpg"><figcaption>cover-zoom-4-tiers</figcaption></figure><figure><img src="cover-zoom-5-faq.jpg"><figcaption>cover-zoom-5-faq</figcaption></figure></div><script>
+const L=['cover-zoom-1-today.jpg', 'cover-zoom-2-lock.jpg', 'cover-zoom-3-climb.jpg', 'cover-zoom-4-tiers.jpg', 'cover-zoom-5-faq.jpg'];const s=document.getElementById('s');let files=null;
+Promise.all(L.map(async n=>{const r=await fetch(n);return new File([await r.blob()],n,{type:'image/jpeg'})})).then(f=>{files=f;s.textContent='Ready. Tap the button, then "Save 5 Images".'}).catch(e=>s.textContent='Load error: '+e.message);
+document.getElementById('b').onclick=async()=>{
+ if(!files){s.textContent='Still loading, try again in a second.';return}
+ try{await navigator.share({files});s.textContent='Done. Check Photos.'}catch(e){s.textContent='Share failed: '+e.name+' '+e.message}
+};
+</script></body></html>
