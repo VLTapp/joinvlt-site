@@ -9,7 +9,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VLT | Own your day.</title>
 <meta name="description" content="VLT: do five things worth doing every day and earn your screen time back. Less screen. More life. iPhone beta open now.">
-<script src="js/pre.js"></script>
+<script src="js/pre.js?v=2"></script>
 <link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/r4/hero.webp" as="image">
 <style>
@@ -665,9 +665,6 @@ section,footer{overflow:clip}
 .fn{display:flex;gap:clamp(32px,5vw,72px);font:600 18px Inter,sans-serif;padding-top:10px}.fn div{display:grid;align-content:start}.fn a{padding:10px 0;text-decoration:none}
 .giant{margin:clamp(40px,5vw,72px) calc(clamp(16px,3.3vw,48px)*-.55) -3.2vw;aspect-ratio:414.2/120.8;background:#D8CFBE url(img/g-oat.webp) 0 40%/132% auto;clip-path:url(#shape);animation:drift 24s ease-in-out infinite alternate}
 @keyframes drift{to{background-position:100% 75%}}
-/* logo reveal */
-#intro{position:fixed;inset:0;z-index:99;display:none}#intro.on,.pre #intro{display:block}#intro .bg{position:absolute;inset:0;background:#07090F}
-#intro svg{position:absolute;inset:0;width:100%;height:100%;transform-origin:0 0}
 @media(max-width:900px){
 .top{top:10px}.top .hl{display:none}.top .menu-b{display:block;justify-self:start;height:44px;padding:0;border:0;background:none;font:600 15px Inter,sans-serif;color:#EFE9DC}
 .mark svg{height:25px;width:86px}
@@ -688,17 +685,10 @@ section,footer{overflow:clip}
 <symbol id="logo" viewBox="26 23.2 414.2 120.8"><path fill="currentColor" fill-rule="nonzero" d="M280.25 142.25H315L374.25 47.5 424 47.25 439.25 24.5H303.75L283.75 43.75 280.75 47.25H338L338.75 47.75V48.75L299.25 112 280.25 141.25ZM285 118.25 191.5 118 191 117.5 191.25 116.25 228.75 58.25 249.75 24.5 169.5 24.25 166.5 26 89.25 86.25 71.41 96.52 65.09 92.48 66 98.5 66.5 96.75 60.25 25.5 59.25 24.5 27 24.75 35.25 141.5 36 142.75 68 142.5 140.5 82.75 212.25 25.5 213.5 26 165.5 101.5 159 112.5 140.25 141.5V142.25L259.25 142.5ZM343 121.62H364.38L351.12 143H329.75Z"/></symbol>
 <clipPath id="shape" clipPathUnits="objectBoundingBox"><path d="M.6138.9855.6977.9855.8408.2012.9609.1991.9977.0108.6706.0108.6223.1701.6150.1991.7532.1991.7550.2032.7550.2115.6597.7351.6138.9772ZM.6253.7868.3996.7848.3984.7806.3990.7703.4895.2901.5402.0108.3465.0087.3392.0232.1527.5219.1096.6070.0944.5735.0966.6233.0978.6089.0827.0190.0803.0108.0024.0128.0223.9793.0241.9897.1014.9876.2764.4930.4496.0190.4527.0232.3368.6482.3211.7392.2758.9793.2758.9855.5631.9876ZM.7653.8147.8169.8147.7849.9917.7333.9917Z"/></clipPath>
 </defs></svg>
-<div id="intro" aria-hidden="true"><div class="bg"></div>
-<svg viewBox="0 0 1280 720"><defs>
-<clipPath id="open"><polygon id="wipe" points="0,0 0,0 0,0"/></clipPath></defs>
-<g clip-path="url(#open)" fill="#EFE9DC"><g transform="translate(400 290) scale(1.159) translate(-26 -23.2)"><path id="lT" d="M280.25 142.25H315L374.25 47.5 424 47.25 439.25 24.5H303.75L283.75 43.75 280.75 47.25H338L338.75 47.75V48.75L299.25 112 280.25 141.25Z"/><path id="lV" d="M285 118.25 191.5 118 191 117.5 191.25 116.25 228.75 58.25 249.75 24.5 169.5 24.25 166.5 26 89.25 86.25 71.41 96.52 65.09 92.48 66 98.5 66.5 96.75 60.25 25.5 59.25 24.5 27 24.75 35.25 141.5 36 142.75 68 142.5 140.5 82.75 212.25 25.5 213.5 26 165.5 101.5 159 112.5 140.25 141.5V142.25L259.25 142.5Z"/></g></g>
-<g id="ring" fill="none" stroke-linecap="round"></g>
-<circle id="hit" fill="none" stroke="#C9F23A" opacity="0"/>
-<polygon id="dot" points="-4.05,-10.69 17.33,-10.69 4.07,10.69 -17.3,10.69" fill="#C9F23A" opacity="0"/>
-</svg></div>
+
 <header class="top"><div class="hl" role="navigation" aria-label="Main"><a href="#app">The app</a><a href="#lock">App lock</a><a href="/vision/">Vision</a></div>
 <button class="menu-b" id="menuBtn" aria-expanded="false" aria-controls="overlay">Menu</button>
-<button type="button" class="mark" id="mark" aria-label="VLT, replay the logo intro"><svg><use href="#logo"/></svg></button>
+<a class="mark" href="#top" aria-label="VLT home"><svg><use href="#logo"/></svg></a>
 <a class="out" href="#join">Join VLT</a></header>
 <div class="overlay" id="overlay" role="dialog" aria-label="Menu">
   <button class="menu-b close" id="closeBtn">Close ×</button>
@@ -838,6 +828,6 @@ section,footer{overflow:clip}
 
 <footer class="ft2"><div class="ft"><div><h2>Less screen.<br>More life.</h2><a class="btn volt" href="https://testflight.apple.com/join/kcc9UkBp">Try the beta</a></div><div class="fn"><div><a href="#app">The app</a><a href="#lock">App lock</a><a href="/vision/">Vision</a></div><div><a href="https://www.instagram.com/vlt.app/">@vlt.app</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="mailto:crew@joinvlt.app">crew@joinvlt.app</a></div></div></div><div class="giant" role="img" aria-label="VLT"></div></footer>
 
-<script src="js/site.js"></script>
+<script src="js/site.js?v=2"></script>
 </body>
 </html>
