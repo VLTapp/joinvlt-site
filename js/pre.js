@@ -1,2 +1,7 @@
-// Black cover from the first paint, so the page doesn't flash before the logo intro.
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!/nointro/.test(location.hash)){document.documentElement.classList.add('pre');setTimeout(()=>document.documentElement.classList.remove('pre'),6000)}
+// The site always opens at the very top, until the visitor scrolls.
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+(()=>{let moved=false;const m=()=>{moved=true},top=()=>{if(!moved)scrollTo({top:0,left:0,behavior:'instant'})};
+['wheel','touchmove','keydown','pointerdown'].forEach(e=>addEventListener(e,m,{passive:true}));
+addEventListener('DOMContentLoaded',top);addEventListener('load',()=>{top();setTimeout(top,80);setTimeout(top,350)});
+addEventListener('pageshow',e=>{if(e.persisted)moved=false;top()})})();
